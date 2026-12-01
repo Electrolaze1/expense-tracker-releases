@@ -1,18 +1,18 @@
-# Privacy Policy — Expense Tracker
+# Privacy Policy — MileLedger
 
-**Effective Date:** November 30, 2026  
+**Effective Date:** December 1, 2026  
 **Package Name:** `com.electrolaze.expensetracker`  
 **Developer:** Electrolaze
 
-*Disclaimer: Expense Tracker is an independent business mileage and expense tracking application. It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency.*
+*Disclaimer: MileLedger is an independent business mileage and expense tracking application. It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency.*
 
 ---
 
 ## 1. Overview & Local-First Storage
 
-Expense Tracker is designed to keep your financial and location records private and under your direct control.
+MileLedger is designed to keep your financial and location records private and under your direct control.
 
-- **No accounts or cloud servers:** Expense Tracker does not require an account and does not upload your trips, expenses, receipt images, vehicles, odometer readings, or job profiles to any developer-controlled server.
+- **No accounts or cloud servers:** MileLedger does not require an account and does not upload your trips, expenses, receipt images, vehicles, odometer readings, or job profiles to any developer-controlled server.
 - **On-device storage:** All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device SQLite database and app-private storage.
 - **No ads, analytics, or data selling:** We do not display advertisements, integrate third-party ad/tracking SDKs, or sell or share your personal data with third parties.
 
@@ -38,7 +38,7 @@ Expense Tracker is designed to keep your financial and location records private 
 
 ## 3. Optional External Network Requests
 
-When your device has internet connectivity, Expense Tracker makes limited, non-authenticated requests solely to provide core utility features:
+When your device has internet connectivity, MileLedger makes limited, non-authenticated requests solely to provide core utility features:
 
 1. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate manual trip road routes.
 2. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds (e.g., standard mileage rates, receipt thresholds). No user data is sent in these requests.
@@ -63,7 +63,7 @@ Because all data is stored locally on your device:
 
 ## 6. Children's Privacy
 
-Expense Tracker is a business tax and mileage tool intended for adults (18+) and is not directed to children under 13.
+MileLedger is a business tax and mileage tool intended for adults (18+) and is not directed to children under 13.
 
 ---
 
