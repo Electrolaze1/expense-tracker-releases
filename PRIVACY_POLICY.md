@@ -40,9 +40,10 @@ MileLedger is designed to keep your financial and location records private and u
 
 When your device has internet connectivity, MileLedger makes limited, non-authenticated requests solely to provide core utility features:
 
-1. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate manual trip road routes.
-2. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds (e.g., standard mileage rates, receipt thresholds). No user data is sent in these requests.
-3. **Android Geocoder**: Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
+1. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate road routes.
+2. **OpenStreetMap Map Tiles (`tile.openstreetmap.org`)**: Fetches map tiles for the region visible when you open the optional Trip Route Map screen. Fetched tiles are cached locally on your device.
+3. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds (e.g., standard mileage rates, receipt thresholds). No user data is sent in these requests.
+4. **Android Geocoder**: Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
 
 ---
 
