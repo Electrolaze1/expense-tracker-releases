@@ -12,21 +12,21 @@
 
 MileLedger is designed to keep your financial and location records private and under your direct control.
 
-- **No accounts or cloud servers:** MileLedger does not require an account and does not upload your trips, expenses, receipt images, vehicles, odometer readings, or job profiles to any developer-controlled server.
-- **On-device storage:** All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device SQLite database and app-private storage.
+- **Local-first by default:** All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device database and app-private storage.
+- **Optional Cloud Sync account:** If you choose to create a MileLedger account (email and password), your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
 - **No ads, analytics, or data selling:** We do not display advertisements, integrate third-party ad/tracking SDKs, or sell or share your personal data with third parties.
 
 ---
 
 ## 2. Permissions & How Data Is Used
 
-### Location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE_LOCATION`)
+### Location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE_LOCATION`, and iOS CoreLocation)
 - Used solely to measure business mileage, detect driving stops, resolve street addresses for your trip log, and optionally alert you when leaving or arriving at a Home address you configure.
 - **Background location** is used only while you actively track a trip or if you explicitly enable Home geofence reminders, so tracking continues accurately when your screen is off.
 
-### Camera & Photos / Storage (via Android System Pickers)
+### Camera & Photos / Storage (via System Pickers)
 - Used only when you choose to take a photo of a receipt or import a receipt image/PDF.
-- **On-device OCR:** Receipt text recognition runs **100% offline on your device** using Google ML Kit's bundled text recognition model. Receipt images are not uploaded to any server.
+- **On-device OCR:** Receipt text recognition runs **100% offline on your device**. Receipt photos are uploaded to your private cloud storage bucket only if you sign in and use MileLedger Pro cloud sync.
 
 ### Bluetooth (`BLUETOOTH_CONNECT` / `BLUETOOTH`)
 - Optional and used only if you enable the **Car Bluetooth Auto-Trigger** feature to detect when your phone connects to or disconnects from a car stereo you select.
@@ -36,29 +36,30 @@ MileLedger is designed to keep your financial and location records private and u
 
 ---
 
-## 3. Optional External Network Requests
+## 3. External Network Requests
 
-When your device has internet connectivity, MileLedger makes limited, non-authenticated requests solely to provide core utility features:
+When your device has internet connectivity, MileLedger makes limited requests solely to provide core utility features:
 
-1. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate road routes.
-2. **OpenStreetMap Map Tiles (`tile.openstreetmap.org`)**: Fetches map tiles for the region visible when you open the optional Trip Route Map screen. Fetched tiles are cached locally on your device.
-3. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds (e.g., standard mileage rates, receipt thresholds). No user data is sent in these requests.
-4. **Android Geocoder**: Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
+1. **Supabase Cloud Sync & Auth (`*.supabase.co`, optional)**: Used only if you sign in to authenticate your email/password, check your 7-day trial or subscription status, and sync your mileage, expenses, and private receipt photos across your own devices.
+2. **Google Play Billing & Apple StoreKit**: Used only if you choose to subscribe to MileLedger Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileLedger never sees your credit card number.
+3. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate road routes.
+4. **OpenStreetMap Map Tiles (`tile.openstreetmap.org`)**: Fetches map tiles for the region visible when you open the Trip Route Map screen. Fetched tiles are cached locally on your device.
+5. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds. No user data is sent in these requests.
+6. **Device Geocoder**: Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
 
 ---
 
 ## 4. Exports, Backups & Sharing
 
-- You may choose to export CSV logs, Schedule C PDF reports, Tax ZIP bundles, or Full App Backup `.zip` archives using Android's system file picker or share sheet.
+- You may choose to export CSV logs, Schedule C PDF reports, Tax ZIP bundles, or Full App Backup `.zip` archives using your device's system file picker or share sheet.
 - Any exported or shared file goes only to the storage location or app you explicitly choose.
 
 ---
 
-## 5. Data Deletion
+## 5. Data & Account Deletion
 
-Because all data is stored locally on your device:
-- You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app.
-- Uninstalling the app permanently deletes all locally stored app data and receipt files from your device.
+- **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
+- **Cloud account & synced data:** If you created a MileLedger account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileLedger Account → Delete**.
 
 ---
 
