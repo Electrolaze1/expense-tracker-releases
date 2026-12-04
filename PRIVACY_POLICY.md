@@ -59,7 +59,7 @@ When your device has internet connectivity, MileLedger makes limited requests so
 ## 5. Data & Account Deletion
 
 - **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
-- **Cloud account & synced data:** If you created a MileLedger account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileLedger Account → Delete**.
+- **Cloud account & synced data:** If you created a MileLedger account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileLedger Account → Delete**, or request off-device deletion of your account and cloud data by emailing **mileledgerapp@gmail.com** from your account email address.
 
 ---
 
@@ -71,4 +71,4 @@ MileLedger is a business tax and mileage tool intended for adults (18+) and is n
 
 ## 7. Contact
 
-If you have questions about this Privacy Policy, you can contact the developer via the support email listed on the Google Play Store listing or by opening an issue on the releases repository (`https://github.com/Electrolaze1/expense-tracker-releases`).
+If you have questions about this Privacy Policy, you can contact the developer by emailing **mileledgerapp@gmail.com** or by opening an issue on the releases repository (`https://github.com/Electrolaze1/expense-tracker-releases`).
