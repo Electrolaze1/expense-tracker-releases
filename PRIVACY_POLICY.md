@@ -1,19 +1,19 @@
-# Privacy Policy — MileLedger
+# Privacy Policy — MileVantage
 
-**Effective Date:** December 1, 2026  
-**Package Name:** `com.electrolaze.expensetracker`  
+**Effective Date:** December 1, 2026
+**Package Name:** `com.electrolaze.expensetracker`
 **Developer:** Electrolaze
 
-*Disclaimer: MileLedger is an independent business mileage and expense tracking application. It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency.*
+*Disclaimer: MileVantage is an independent business mileage and expense tracking application. It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency.*
 
 ---
 
 ## 1. Overview & Local-First Storage
 
-MileLedger is designed to keep your financial and location records private and under your direct control.
+MileVantage is designed to keep your financial and location records private and under your direct control.
 
 - **Local-first by default:** All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device database and app-private storage.
-- **Optional Cloud Sync account:** If you choose to create a MileLedger account (email and password), your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
+- **Optional Cloud Sync account:** If you choose to create a MileVantage account (email and password), your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
 - **No ads, analytics, or data selling:** We do not display advertisements, integrate third-party ad/tracking SDKs, or sell or share your personal data with third parties.
 
 ---
@@ -26,7 +26,7 @@ MileLedger is designed to keep your financial and location records private and u
 
 ### Camera & Photos / Storage (via System Pickers)
 - Used only when you choose to take a photo of a receipt or import a receipt image/PDF.
-- **On-device OCR:** Receipt text recognition runs **100% offline on your device**. Receipt photos are uploaded to your private cloud storage bucket only if you sign in and use MileLedger Pro cloud sync.
+- **On-device OCR:** Receipt text recognition runs **100% offline on your device**. Receipt photos are uploaded to your private cloud storage bucket only if you sign in and use MileVantage Pro cloud sync.
 
 ### Bluetooth (`BLUETOOTH_CONNECT` / `BLUETOOTH`)
 - Optional and used only if you enable the **Car Bluetooth Auto-Trigger** feature to detect when your phone connects to or disconnects from a car stereo you select.
@@ -38,10 +38,10 @@ MileLedger is designed to keep your financial and location records private and u
 
 ## 3. External Network Requests
 
-When your device has internet connectivity, MileLedger makes limited requests solely to provide core utility features:
+When your device has internet connectivity, MileVantage makes limited requests solely to provide core utility features:
 
 1. **Supabase Cloud Sync & Auth (`*.supabase.co`, optional)**: Used only if you sign in to authenticate your email/password, check your 7-day trial or subscription status, and sync your mileage, expenses, and private receipt photos across your own devices.
-2. **Google Play Billing & Apple StoreKit**: Used only if you choose to subscribe to MileLedger Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileLedger never sees your credit card number.
+2. **Google Play Billing & Apple StoreKit**: Used only if you choose to subscribe to MileVantage Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your credit card number.
 3. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate road routes.
 4. **OpenStreetMap Map Tiles (`tile.openstreetmap.org`)**: Fetches map tiles for the region visible when you open the Trip Route Map screen. Fetched tiles are cached locally on your device.
 5. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds. No user data is sent in these requests.
@@ -59,13 +59,13 @@ When your device has internet connectivity, MileLedger makes limited requests so
 ## 5. Data & Account Deletion
 
 - **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
-- **Cloud account & synced data:** If you created a MileLedger account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileLedger Account → Delete**, or request off-device deletion of your account and cloud data by emailing **mileledgerapp@gmail.com** from your account email address.
+- **Cloud account & synced data:** If you created a MileVantage account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileVantage Account → Delete**, or request off-device deletion of your account and cloud data by emailing **mileledgerapp@gmail.com** from your account email address.
 
 ---
 
 ## 6. Children's Privacy
 
-MileLedger is a business tax and mileage tool intended for adults (18+) and is not directed to children under 13.
+MileVantage is a business tax and mileage tool intended for adults (18+) and is not directed to children under 13.
 
 ---
 
