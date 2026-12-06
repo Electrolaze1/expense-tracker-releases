@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MileVantage</title>
+  <style>
+    :root { --bg:#08120f; --card:#101d18; --border:#1e382e; --text:#f0faf5; --muted:#9ab9ac; --emerald:#6ee7b7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .container { max-width:820px; margin:0 auto; padding:28px 20px 64px; }
+    nav { margin-bottom:24px; display:flex; gap:18px; flex-wrap:wrap; }
+    nav a { color:var(--emerald); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    article { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px 28px; }
+    h1 { font-size:1.9rem; margin-bottom:8px; }
+    .meta { color:var(--muted); font-size:0.9rem; margin-bottom:20px; }
+    h2 { font-size:1.2rem; color:var(--emerald); margin:24px 0 10px; }
+    h3 { font-size:1rem; margin:14px 0 6px; }
+    p, li { color:#d7ece2; font-size:0.96rem; margin-bottom:10px; }
+    ul, ol { padding-left:20px; margin-bottom:12px; }
+    a { color:var(--emerald); }
+    .note { color:var(--muted); font-style:italic; font-size:0.9rem; margin-bottom:18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="./">← MileVantage Home</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./support.html">Support &amp; Account Deletion</a>
+    </nav>
+    <article>
+      <h1>Privacy Policy — MileVantage</h1>
+      <p class="meta"><strong>Effective Date:</strong> December 1, 2026 · <strong>Developer:</strong> Electrolaze · <strong>Android Package:</strong> <code>com.electrolaze.expensetracker</code> · <strong>iOS Bundle ID:</strong> <code>com.electrolaze.mileledger</code></p>
+      <p class="note">Disclaimer: MileVantage is an independent business mileage and expense tracking application. It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency.</p>
+
+      <h2>1. Overview &amp; Local-First Storage</h2>
+      <ul>
+        <li><strong>Local-first by default:</strong> All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device database and app-private storage.</li>
+        <li><strong>Optional Cloud Sync account:</strong> If you choose to create a MileVantage account (via Google Sign-In, Sign in with Apple, or email and password), your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.</li>
+        <li><strong>No ads, analytics, or data selling:</strong> We do not display advertisements, integrate third-party ad/tracking SDKs, or sell or share your personal data with third parties.</li>
+      </ul>
+
+      <h2>2. Permissions &amp; How Data Is Used</h2>
+      <h3>Location (Fine, Coarse, Background Location &amp; iOS CoreLocation)</h3>
+      <p>Used solely to measure business mileage, detect driving stops, resolve street addresses for your trip log, and optionally alert you when leaving or arriving at a Home address you configure. Background location is used only while actively tracking a trip or if you explicitly enable Home geofence reminders.</p>
+
+      <h3>Camera &amp; Photos / Storage</h3>
+      <p>Used only when you choose to take a photo of a receipt or import a receipt image/PDF. Receipt OCR text recognition runs <strong>100% offline on your device</strong>. Receipt images are uploaded to your private cloud storage bucket only if you sign in and use MileVantage Pro cloud sync.</p>
+
+      <h3>Bluetooth (Android Optional)</h3>
+      <p>Optional and used only if you enable the Car Bluetooth Auto-Trigger feature to detect when your phone connects to or disconnects from a car stereo you select.</p>
+
+      <h3>Notifications</h3>
+      <p>Used to display active foreground trip tracking controls (Pause, Log Stop, Stop) and optional trip/reminder alerts you configure.</p>
+
+      <h2>3. External Network Requests</h2>
+      <ol>
+        <li><strong>Supabase Cloud Sync &amp; Auth (<code>*.supabase.co</code>, optional):</strong> Used only if you sign in to authenticate your account, verify your trial or subscription status, and sync your mileage, expenses, and private receipt photos across your own devices.</li>
+        <li><strong>Google Play Billing, Apple StoreKit &amp; RevenueCat:</strong> Used only if you subscribe to MileVantage Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your payment card number.</li>
+        <li><strong>OpenStreetMap OSRM (<code>router.project-osrm.org</code>):</strong> Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate road routes.</li>
+        <li><strong>Google Maps SDK for Android &amp; Apple MapKit:</strong> Renders interactive trip route maps and mileage log mini-map previews on Android (via Google Maps SDK) and iOS (via Apple MapKit).</li>
+        <li><strong>IRS Public Guidance (<code>irs.gov</code>):</strong> Periodically fetches publicly published standard mileage rates and business expense deduction thresholds. No user data is sent in these requests.</li>
+        <li><strong>Device Geocoder:</strong> Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.</li>
+      </ol>
+
+      <h2>4. Exports, Backups &amp; Sharing</h2>
+      <p>You may export CSV logs, Schedule C PDF reports, Tax ZIP bundles, or Full App Backup archives using your device's system file picker or share sheet. Exported files go only to the location or app you explicitly choose.</p>
+
+      <h2>5. Data &amp; Account Deletion</h2>
+      <ul>
+        <li><strong>Local data:</strong> Delete individual records anytime inside the app, or uninstall the app to permanently remove all locally stored data.</li>
+        <li><strong>Cloud account &amp; synced data:</strong> Permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time in-app via <strong>Settings → MileVantage Account → Delete Cloud Account</strong>, or request off-device deletion by emailing <a href="mailto:milevantage@gmail.com">milevantage@gmail.com</a> from your account email address.</li>
+      </ul>
+
+      <h2>6. Children's Privacy</h2>
+      <p>MileVantage is a business tax and mileage tool intended for adults (18+) and is not directed to children under 13.</p>
+
+      <h2>7. Contact</h2>
+      <p>Questions about this Privacy Policy? Email <a href="mailto:milevantage@gmail.com">milevantage@gmail.com</a> or visit our <a href="./support.html">Support page</a>.</p>
+    </article>
+  </div>
+</body>
+</html>
