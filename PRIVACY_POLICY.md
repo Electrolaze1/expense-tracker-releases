@@ -43,7 +43,7 @@ When your device has internet connectivity, MileVantage makes limited requests s
 1. **Supabase Cloud Sync & Auth (`*.supabase.co`, optional)**: Used only if you sign in to authenticate your email/password, check your 7-day trial or subscription status, and sync your mileage, expenses, and private receipt photos across your own devices.
 2. **Google Play Billing & Apple StoreKit**: Used only if you choose to subscribe to MileVantage Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your credit card number.
 3. **OpenStreetMap OSRM (`router.project-osrm.org`)**: Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to snap logged trip legs to road distances and calculate road routes.
-4. **OpenStreetMap Map Tiles (`tile.openstreetmap.org`)**: Fetches map tiles for the region visible when you open the Trip Route Map screen. Fetched tiles are cached locally on your device.
+4. **Google Maps SDK for Android & Apple MapKit**: Renders interactive trip route maps and mileage log mini-map previews on Android (via Google Maps SDK) and iOS (via Apple MapKit).
 5. **IRS Public Guidance (`irs.gov`)**: Periodically fetches publicly published standard mileage rates and business expense deduction thresholds. No user data is sent in these requests.
 6. **Device Geocoder**: Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
 
