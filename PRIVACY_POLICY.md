@@ -59,7 +59,7 @@ When your device has internet connectivity, MileVantage makes limited requests s
 ## 5. Data & Account Deletion
 
 - **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
-- **Cloud account & synced data:** If you created a MileVantage account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileVantage Account → Delete**, or request off-device deletion of your account and cloud data by emailing **mileledgerapp@gmail.com** from your account email address.
+- **Cloud account & synced data:** If you created a MileVantage account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileVantage Account → Delete**, or request off-device deletion of your account and cloud data by emailing **milevantage@gmail.com** from your account email address.
 
 ---
 
@@ -71,4 +71,4 @@ MileVantage is a business tax and mileage tool intended for adults (18+) and is 
 
 ## 7. Contact
 
-If you have questions about this Privacy Policy, you can contact the developer by emailing **mileledgerapp@gmail.com** or by opening an issue on the releases repository (`https://github.com/Electrolaze1/expense-tracker-releases`).
+If you have questions about this Privacy Policy, you can contact the developer by emailing **milevantage@gmail.com** or by opening an issue on the releases repository (`https://github.com/Electrolaze1/expense-tracker-releases`).
