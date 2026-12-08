@@ -1,9 +1,9 @@
-# Terms of Service — MileVantage
+# Terms of Service â€” MileVantage
 
 **Effective Date:** December 4, 2026
 **App Name:** MileVantage (Expense & Mileage Tracker)
 **Developer:** Electrolaze
-**Contact:** milevantage@gmail.com
+**Contact:** support@milevantage.com
 
 ---
 
@@ -23,7 +23,7 @@ GPS tracking, stop detection, road routing, address geocoding, and offline OCR/r
 
 - **Optional Cloud Accounts & Free Trial:** Creating a MileVantage cloud account is optional. New cloud accounts receive a 7-day free trial of MileVantage Pro cloud sync.
 - **Subscriptions & Billing:** Optional MileVantage Pro monthly and yearly auto-renewing subscriptions are billed and managed exclusively through Google Play or the Apple App Store. Subscriptions renew automatically unless canceled before the end of the current billing period. You can manage or cancel your subscription at any time in your Google Play or Apple App Store subscription settings.
-- **Account Deletion:** You can permanently delete your cloud account and synced data at any time in-app via **Settings → MileVantage Account → Delete**, or by emailing **milevantage@gmail.com** from your account email address.
+- **Account Deletion:** You can permanently delete your cloud account and synced data at any time in-app via **Settings â†’ MileVantage Account â†’ Delete**, or by emailing **support@milevantage.com** from your account email address.
 
 ## 5. Disclaimer of Warranties & Limitation of Liability
 
@@ -33,4 +33,4 @@ MileVantage is provided "AS IS" and "AS AVAILABLE" without warranties of any kin
 
 We may update these Terms of Service from time to time by posting the revised version in the repository. Continued use of the App after an update constitutes acceptance of the revised Terms.
 
-If you have questions about these Terms, contact **milevantage@gmail.com**.
+If you have questions about these Terms, contact **support@milevantage.com**.
