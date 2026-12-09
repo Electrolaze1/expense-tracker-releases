@@ -1,4 +1,4 @@
-# Privacy Policy â€” MileVantage
+# Privacy Policy — MileVantage
 
 **Effective Date:** December 1, 2026
 **Package Name:** `com.electrolaze.expensetracker`
@@ -13,7 +13,7 @@
 MileVantage is designed to keep your financial and location records private and under your direct control.
 
 - **Local-first by default:** All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device database and app-private storage.
-- **Optional Cloud Sync account:** If you choose to create a MileVantage account (email and password), your account credentials, subscription/trial status, and â€” when on an active 7-day trial, Pro plan, or complimentary access â€” your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
+- **Optional Cloud Sync account:** If you choose to create a MileVantage account (email and password), your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
 - **No ads, analytics, or data selling:** We do not display advertisements, integrate third-party ad/tracking SDKs, or sell or share your personal data with third parties.
 
 ---
@@ -59,7 +59,7 @@ When your device has internet connectivity, MileVantage makes limited requests s
 ## 5. Data & Account Deletion
 
 - **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
-- **Cloud account & synced data:** If you created a MileVantage account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings â†’ MileVantage Account â†’ Delete**, or request off-device deletion of your account and cloud data by emailing **support@milevantage.com** from your account email address.
+- **Cloud account & synced data:** If you created a MileVantage account, you can permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time from **Settings → MileVantage Account → Delete**, or request off-device deletion of your account and cloud data by emailing **milevantage@gmail.com** from your account email address.
 
 ---
 
@@ -71,4 +71,4 @@ MileVantage is a business tax and mileage tool intended for adults (18+) and is 
 
 ## 7. Contact
 
-If you have questions about this Privacy Policy, you can contact the developer by emailing **support@milevantage.com** or by opening an issue on the releases repository (`https://github.com/Electrolaze1/expense-tracker-releases`).
+If you have questions about this Privacy Policy, you can contact the developer by emailing **milevantage@gmail.com** or by opening an issue on the releases repository (`https://github.com/Electrolaze1/expense-tracker-releases`).
