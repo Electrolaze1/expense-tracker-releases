@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /PRIVACY_POLICY.md
+Disallow: /TERMS_OF_SERVICE.md
+Disallow: /README.md
+
+Sitemap: https://milevantage.com/sitemap.xml
