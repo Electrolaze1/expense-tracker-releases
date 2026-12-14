@@ -5,166 +5,500 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="7tUjx8JTEKvfsIW7PEOUtyg8IS_r7SIFxMMbuEQJ21Q" />
   <link rel="canonical" href="https://milevantage.com/" />
-  <title>MileVantage — IRS Mileage &amp; Business Expense Tracker</title>
-  <meta name="description" content="Automatic GPS business mileage tracking, offline receipt OCR, IRS Schedule C PDF/ZIP tax exports, and seamless Android &amp; iOS cloud sync." />
-  <style>
-    :root {
-      --bg: #08120f;
-      --card: #101d18;
-      --border: #1e382e;
-      --text: #f0faf5;
-      --muted: #9ab9ac;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top center, #0e3829 0%, var(--bg) 52%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    .container { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap; padding-bottom: 36px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand img { width: 42px; height: 42px; border-radius: 10px; }
-    .brand span { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
-    nav a:hover { color: var(--emerald); }
-    .hero {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(16, 29, 24, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 32px;
-      margin-bottom: 32px;
-    }
-    .pill {
-      display: inline-block;
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-      border: 1px solid rgba(110, 231, 183, 0.25);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.02em; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 680px; margin-bottom: 24px; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 12px 20px; border-radius: 12px;
-      text-decoration: none; font-weight: 700; font-size: 0.95rem;
-    }
-    .btn-primary { background: var(--emerald); color: #022619; }
-    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px; margin-bottom: 32px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px;
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #6ee7b7; }
-    .card p { color: var(--muted); font-size: 0.93rem; }
-    .pricing {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 26px; margin-bottom: 32px;
-    }
-    .pricing h2 { font-size: 1.35rem; margin-bottom: 10px; }
-    .pricing p { color: var(--muted); margin-bottom: 14px; }
-    .pricing ul { list-style: none; display: grid; gap: 8px; color: var(--text); font-size: 0.95rem; }
-    .disclaimer {
-      font-size: 0.84rem; color: var(--muted);
-      border-top: 1px solid var(--border); padding-top: 22px; margin-top: 16px;
-    }
-    footer {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 0.88rem; color: var(--muted);
-    }
-    footer a { color: #6ee7b7; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+  <title>MileVantage — Automatic IRS Mileage &amp; Business Expense Tracker (Android &amp; iOS)</title>
+  <meta name="description" content="Track every business mile automatically, scan receipts 100% offline, import bank CSV statements, estimate 50-state 1099 quarterly taxes, and export accountant-ready Schedule C PDF &amp; ZIP bundles." />
+  <meta property="og:title" content="MileVantage — Automatic IRS Mileage &amp; Business Expense Tracker" />
+  <meta property="og:description" content="Local-first GPS mileage tracking, 1-tap voice logging, offline receipt OCR, 50-state 1099 tax estimator, and accountant-ready PDF &amp; ZIP tax bundles for Android and iPhone." />
+  <meta property="og:image" content="https://milevantage.com/og-card.png" />
+  <meta property="og:url" content="https://milevantage.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MileVantage — Automatic IRS Mileage &amp; Business Expense Tracker" />
+  <meta name="twitter:description" content="Local-first IRS mileage tracking, offline receipt OCR, 50-state 1099 tax estimator, and Schedule C PDF &amp; ZIP exports." />
+  <meta name="twitter:image" content="https://milevantage.com/og-card.png" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MileVantage",
+    "operatingSystem": "Android, iOS",
+    "applicationCategory": "FinanceApplication",
+    "description": "Automatic IRS business mileage tracker, offline receipt OCR, bank CSV expense importer, 50-state 1099 quarterly tax estimator, and Schedule C PDF/ZIP tax bundle exporter.",
+    "url": "https://milevantage.com/",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "name": "Free Plan"
+      },
+      {
+        "@type": "Offer",
+        "price": "5.99",
+        "priceCurrency": "USD",
+        "name": "MileVantage Pro Monthly"
+      },
+      {
+        "@type": "Offer",
+        "price": "59.99",
+        "priceCurrency": "USD",
+        "name": "MileVantage Pro Yearly"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the 2026 IRS standard mileage rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 2026 IRS business standard mileage rate is $0.725 per mile for the first half of 2026 (Jan 1 – Jun 30) and $0.760 per mile for the second half of 2026 (Jul 1 – Dec 31). MileVantage automatically applies the exact date-matched IRS rate to every logged trip."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does MileVantage sell my location or require a cloud account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. MileVantage is local-first by default with zero ads and zero data selling. You can track trips, scan receipts offline, and export CSV logs without ever creating a cloud account. Optional encrypted cloud sync is available for Android and iPhone cross-device sync."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to my saved trips and expenses if my 7-day Pro trial ends?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your IRS tax records are never locked behind a paywall. Even on the Free plan, all previously logged trips, expenses, receipts, and companies remain 100% viewable and exportable via CSV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I track multiple 1099 businesses or LLCs separately?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. MileVantage Pro supports unlimited separate company profiles with independent IRS rates, dedicated vehicles and odometer logs, per-company exports, and company-scoped or combined quarterly tax estimates."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <header class="site-header">
+    <div class="nav-inner">
       <a class="brand" href="./">
         <img src="./icon.png" alt="MileVantage App Icon" />
         <span>MileVantage</span>
       </a>
-      <nav>
-        <a href="./beta/">Join Beta</a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="./calculator/">2026 Tax Calculator</a>
+        <a href="./compare/">Compare</a>
+        <a href="#pricing">Pricing</a>
         <a href="./support.html">Support</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
+        <a href="./beta/" class="nav-cta">Join iOS &amp; Android Beta</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="pill">Android &amp; iOS · Local-First Tax Records</div>
-      <h1>Automatic IRS Mileage &amp; Business Expense Tracking</h1>
-      <p>
-        MileVantage helps self-employed professionals, contractors, and small business owners log
-        IRS-compliant business drives, scan receipts offline, track annual vehicle odometer readings,
-        and export accountant-ready Schedule C PDF &amp; ZIP tax bundles.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="./beta/">Join iOS &amp; Android Beta</a>
-        <a class="btn btn-secondary" href="./support.html">Support &amp; Help</a>
-        <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-split">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Android &amp; iOS · Local-First · Zero Ads</div>
+        <h1>Every Business Mile &amp; Receipt, Audit-Ready for Tax Day</h1>
+        <p class="lead">
+          MileVantage automatically detects your drives, snaps routes to real roads with toll &amp; highway traffic-jam awareness, scans receipts 100% offline, estimates 50-state 1099 quarterly taxes, and exports complete Schedule C PDF &amp; ZIP bundles for your CPA.
+        </p>
+
+        <div class="btn-row" style="margin-top: 24px;">
+          <a class="btn btn-primary" href="./beta/">
+            <span>Get iOS &amp; Android Beta</span>
+          </a>
+          <a class="btn btn-secondary" href="./calculator/">
+            <span>Free 2026 Mileage Calculator →</span>
+          </a>
+        </div>
+
+        <div class="hero-sub-badges">
+          <span><span class="check-icon">✓</span> Free forever up to 20 trips/mo</span>
+          <span><span class="check-icon">✓</span> 7-day Pro trial (no card needed)</span>
+          <span><span class="check-icon">✓</span> Auto-updated 2026 IRS rates</span>
+        </div>
+      </div>
+
+      <!-- Interactive Live Phone UI Preview -->
+      <div class="phone-stage" aria-label="Interactive MileVantage App Preview">
+        <div class="phone-frame">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <!-- Pane 1: Track Dashboard -->
+            <div class="phone-pane active" data-pane="track">
+              <div class="phone-topbar">
+                <strong>MileVantage</strong>
+                <span class="phone-pill">● Auto-Track Active</span>
+              </div>
+              <div class="phone-hero-card">
+                <div class="phone-hero-label">2026 YTD Deductions · Consulting LLC</div>
+                <div class="phone-hero-amount">$14,826.40</div>
+                <div class="phone-hero-sub">
+                  <span>16,420.5 business mi</span>
+                  <span>$0.760/mi IRS H2</span>
+                </div>
+              </div>
+              <div class="phone-mini-grid">
+                <div class="phone-mini-card">
+                  <span>Quick Review</span>
+                  <strong>3 drives to tag</strong>
+                </div>
+                <div class="phone-mini-card">
+                  <span>Tax Readiness</span>
+                  <strong style="color: var(--mint);">96% Ready</strong>
+                </div>
+              </div>
+              <div class="phone-list-row">
+                <div>
+                  <strong>Client Site Inspection</strong>
+                  <small>18.4 mi · Toll detected (Hardy Toll Rd)</small>
+                </div>
+                <span class="amt">$13.98</span>
+              </div>
+              <div class="phone-list-row">
+                <div>
+                  <strong>Supply Pickup — Home Depot</strong>
+                  <small>9.2 mi · Linked receipt attached</small>
+                </div>
+                <span class="amt">$6.99</span>
+              </div>
+            </div>
+
+            <!-- Pane 2: Voice & OCR Expenses -->
+            <div class="phone-pane" data-pane="voice">
+              <div class="phone-topbar">
+                <strong>1-Tap Voice &amp; OCR</strong>
+                <span class="phone-pill">100% On-Device</span>
+              </div>
+              <div class="phone-voice-wave">
+                <small style="color: var(--muted); display:block; margin-bottom:4px;">Spoken after stepping out of your truck:</small>
+                <em>“Spent $48.50 at Shell for fuel, client visit”</em>
+              </div>
+              <div class="phone-mini-grid">
+                <div class="phone-mini-card">
+                  <span>Vendor</span>
+                  <strong>Shell</strong>
+                </div>
+                <div class="phone-mini-card">
+                  <span>Amount</span>
+                  <strong style="color: var(--mint);">$48.50</strong>
+                </div>
+                <div class="phone-mini-card">
+                  <span>Category</span>
+                  <strong>Vehicle Actual</strong>
+                </div>
+                <div class="phone-mini-card">
+                  <span>Receipt OCR</span>
+                  <strong>Offline Ready</strong>
+                </div>
+              </div>
+              <div class="phone-list-row">
+                <div>
+                  <strong>Bank &amp; Card CSV Import</strong>
+                  <small>Chase, Amex, BofA, Capital One auto-parsed</small>
+                </div>
+                <span class="amt">Bulk</span>
+              </div>
+              <div class="phone-list-row">
+                <div>
+                  <strong>IRS $75 Receipt Guard</strong>
+                  <small>Flags missing receipts automatically</small>
+                </div>
+                <span class="amt">✓</span>
+              </div>
+            </div>
+
+            <!-- Pane 3: Tax Estimator & Exports -->
+            <div class="phone-pane" data-pane="tax">
+              <div class="phone-topbar">
+                <strong>2026 Tax Estimator</strong>
+                <span class="phone-pill">50 States + IRS</span>
+              </div>
+              <div class="phone-hero-card">
+                <div class="phone-hero-label">Est. Q4 Payment (Form 1040-ES)</div>
+                <div class="phone-hero-amount">$3,180</div>
+                <div class="phone-hero-sub">
+                  <span>18.4% eff. rate</span>
+                  <span>SE + Fed + State</span>
+                </div>
+              </div>
+              <div class="phone-mini-grid">
+                <div class="phone-mini-card">
+                  <span>Standard Mileage</span>
+                  <strong style="color: var(--mint);">$12,479 ✓</strong>
+                </div>
+                <div class="phone-mini-card">
+                  <span>Actual Vehicle</span>
+                  <strong>$9,840</strong>
+                </div>
+              </div>
+              <div class="phone-list-row">
+                <div>
+                  <strong>Accountant Tax Bundle (ZIP)</strong>
+                  <small>Schedule C PDF + CSVs + Receipt Folder</small>
+                </div>
+                <span class="amt">1-Tap</span>
+              </div>
+              <div class="phone-list-row">
+                <div>
+                  <strong>1099 Check / Payout Log</strong>
+                  <small>Track variable contractor checks by quarter</small>
+                </div>
+                <span class="amt">Live</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-tabs" role="tablist" aria-label="Preview screens">
+          <button class="phone-tab-btn active" role="tab" aria-selected="true" data-tab="track">Track</button>
+          <button class="phone-tab-btn" role="tab" aria-selected="false" data-tab="voice">Voice &amp; OCR</button>
+          <button class="phone-tab-btn" role="tab" aria-selected="false" data-tab="tax">Tax Estimator</button>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>GPS Mileage &amp; Stop Detection</h3>
-        <p>Background GPS tracking with configurable dwell stop detection, Home geofence alerts, and interactive route maps.</p>
+    <!-- Core Feature Grid -->
+    <section class="section" id="features">
+      <div class="section-header">
+        <div class="eyebrow">Built for Real-World 1099 Driving</div>
+        <h2>More Than a Mileage Counter — Your Complete Field Tax Ledger</h2>
+        <p class="lead">
+          Designed for contractors, field technicians, realtors, consultants, and delivery drivers who need accurate road miles, clean receipts, and zero busywork.
+        </p>
       </div>
-      <div class="card">
-        <h3>Offline Receipt OCR</h3>
-        <p>Snap or import receipts with 100% on-device text recognition and automatic IRS Schedule C category deduction rules.</p>
-      </div>
-      <div class="card">
-        <h3>Accountant Tax Exports</h3>
-        <p>Generate Schedule C PDF summaries with embedded receipts, Mileage &amp; Expense CSVs, Part IV odometer logs, and full ZIP bundles.</p>
-      </div>
-      <div class="card">
-        <h3>Optional Cross-Platform Sync</h3>
-        <p>Local-first by default, with optional encrypted cloud sync across Android and iPhone via Google, Apple, or email sign-in.</p>
+
+      <div class="feature-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🛣️</div>
+          <h3>Track Every Trip + Smart Stop Rules</h3>
+          <p>Hands-free auto-drive detection with road-snapped routing, highway traffic-jam awareness (never splits your trip in gridlock), automatic toll-road detection, and work-hours schedules.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎙️</div>
+          <h3>1-Tap Voice Logging</h3>
+          <p>Speak an expense (“Spent $34.20 at Lowe’s for fasteners”) or your drive purpose right from the driver’s seat — parsed into vendor, amount, and IRS category automatically.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📥</div>
+          <h3>Quick-Review Drive Inbox</h3>
+          <p>Unclassified drives collect cleanly in one fast swipe-and-tag inbox, with an optional Sunday 6 PM weekly digest reminder only when you actually have drives waiting.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📸</div>
+          <h3>100% Offline Receipt OCR</h3>
+          <p>Snap or share receipt photos &amp; PDFs with on-device text recognition. Automatic IRS Schedule C rules (including 50% business meals) and $75 receipt compliance flags.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">💳</div>
+          <h3>Bank &amp; Credit Card CSV Import</h3>
+          <p>Import Chase, Amex, Capital One, Bank of America, or generic CSV statements in seconds with automatic duplicate detection and payment-line filtering.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🧮</div>
+          <h3>50-State 1099 Tax Estimator</h3>
+          <p>Log individual 1099 checks or recurring income, estimate quarterly Form 1040-ES payments across all 50 states, and compare Standard Mileage vs. Actual Vehicle Expenses side-by-side.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📦</div>
+          <h3>Accountant PDF &amp; ZIP Tax Bundles</h3>
+          <p>Hand your CPA one clean ZIP containing your IRS Tax Summary PDF (with embedded receipt images), Mileage Log CSV, Expense CSV, and Schedule C Part IV Odometer logs.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔒</div>
+          <h3>Local-First &amp; Cross-Platform Sync</h3>
+          <p>Every record lives on your device first with zero ads or data brokers. Add optional encrypted cloud sync anytime to stay seamlessly in sync between Android and iPhone.</p>
+        </article>
       </div>
     </section>
 
-    <section class="pricing">
-      <h2>Simple, Transparent Plans</h2>
-      <p>Start free with full offline tracking and exports. Create an optional cloud account for a 7-day free Pro trial (no card required).</p>
-      <ul>
-        <li>• <strong>Free Plan:</strong> Up to 20 trips &amp; 5 expenses per month, 1 company, auto-drive tracking, voice logging, standard CSV exports, and offline receipt OCR.</li>
-        <li>• <strong>MileVantage Pro:</strong> $5.99/month or $59.99/year — unlimited trips &amp; expenses, Android ↔ iPhone cloud sync, Accountant PDF &amp; ZIP bundles, Bank CSV import, Quarterly Tax Estimator, and unlimited companies.</li>
-      </ul>
+    <!-- Free Calculator Teaser -->
+    <section class="section">
+      <div class="calc-teaser">
+        <div>
+          <div class="eyebrow">Free Web Tool · No Sign-Up Required</div>
+          <h2>2026 IRS Mileage &amp; 1099 Tax Savings Calculator</h2>
+          <p class="lead" style="margin-bottom: 20px;">
+            Calculate your 2026 mileage write-off using both official IRS rates — <strong>$0.725/mi (H1)</strong> and <strong>$0.760/mi (H2)</strong> — plus Self-Employment tax, 2026 Federal brackets, 20% QBI, all 50 state tax schedules, and Standard vs. Actual vehicle costs.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="./calculator/">Open 2026 Tax Calculator →</a>
+            <a class="btn btn-ghost" href="./compare/">See How MileVantage Compares</a>
+          </div>
+        </div>
+        <div class="teaser-stat-box">
+          <div style="font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">2026 Official IRS Business Rate</div>
+          <div class="big">$0.760 / mi</div>
+          <div class="sub">Jul 1 – Dec 31, 2026 · $0.725/mi for Jan 1 – Jun 30, 2026</div>
+          <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 0.9rem;">
+            <span style="color: var(--muted);">15,000 business miles</span>
+            <strong style="color: var(--text);">$11,400 deduction</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="section-header centered">
+        <div class="eyebrow">Transparent Pricing</div>
+        <h2>Start Free Forever. Upgrade Only When You Want Pro.</h2>
+        <p class="lead">
+          Your tax records always stay viewable and exportable via CSV — even if you never subscribe. Create an optional cloud account for a 7-day free Pro trial with no credit card required.
+        </p>
+      </div>
+
+      <div style="text-align: center;">
+        <div class="billing-toggle" role="group" aria-label="Billing interval">
+          <button type="button" id="bill-yearly" class="active">Yearly <span class="save-badge">Save 17%</span></button>
+          <button type="button" id="bill-monthly">Monthly</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Free Plan</h3>
+            <div class="price-amount">$0 <span class="price-period">/ forever</span></div>
+            <div class="price-note">No account or credit card required</div>
+            <ul class="check-list">
+              <li>Up to 20 business trips &amp; 5 expenses per month</li>
+              <li>1 business / company profile</li>
+              <li>Track Every Trip auto-drive detection, toll &amp; highway traffic-jam smarts</li>
+              <li>1-tap voice logging &amp; Quick-Review drive inbox</li>
+              <li>100% offline receipt OCR &amp; IRS rate auto-updates</li>
+              <li>Standard Mileage, Expenses &amp; Odometer CSV exports + JSON backups</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="./beta/" style="width: 100%;">Start Free on iOS or Android</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3>MileVantage Pro</h3>
+              <span class="phone-pill">7-Day Free Trial</span>
+            </div>
+            <div class="price-amount" id="pro-price">$59.99 <span class="price-period" id="pro-period">/ year</span></div>
+            <div class="price-note" id="pro-note">$5.00/mo billed annually · Save 17% vs. monthly</div>
+            <ul class="check-list">
+              <li><strong>Unlimited</strong> business trips, expenses &amp; receipt photos</li>
+              <li>Seamless encrypted <strong>Android ↔ iPhone Cloud Sync</strong></li>
+              <li><strong>Accountant Tax Bundles (ZIP)</strong> &amp; IRS Summary PDFs with embedded receipts</li>
+              <li><strong>Bulk Bank &amp; Credit Card CSV Import</strong> with auto-categorization</li>
+              <li><strong>Full 50-State Quarterly Tax Estimator</strong> &amp; Standard vs. Actual Vehicle Optimizer</li>
+              <li><strong>Unlimited Companies</strong> with independent IRS rates &amp; scoped exports</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="./beta/" style="width: 100%;">Start 7-Day Free Trial (No Card Needed)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-header centered">
+        <div class="eyebrow">Frequently Asked Questions</div>
+        <h2>Answers Before You Download</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is the 2026 IRS standard mileage rate?</summary>
+          <p>For 2026, the IRS business standard mileage rate is <strong>$0.725/mile</strong> for January 1 – June 30, 2026 and <strong>$0.760/mile</strong> for July 1 – December 31, 2026. MileVantage automatically syncs published IRS rates and applies the exact rate based on each trip's date.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does MileVantage sell my location data or show ads?</summary>
+          <p>Never. MileVantage is built local-first with zero ads, zero ad-tracking SDKs, and zero data brokers. Your GPS logs and receipts stay on your device unless you opt into MileVantage Pro encrypted cloud sync across your own devices.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to my records if my 7-day Pro trial ends?</summary>
+          <p>Nothing is deleted or locked away. Every trip, expense, receipt photo, and company you created during your trial remains 100% viewable, switchable, and exportable via CSV on the Free plan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work across both Android and iPhone?</summary>
+          <p>Yes — MileVantage is built natively in Kotlin/Jetpack Compose for Android and SwiftUI for iPhone with full feature parity and real-time encrypted cloud sync between both platforms.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is billing handled?</summary>
+          <p>Optional MileVantage Pro subscriptions ($5.99/mo or $59.99/yr) are billed and managed directly through Google Play or the Apple App Store. You can switch plans or cancel anytime in your store subscription settings.</p>
+        </details>
+      </div>
     </section>
 
     <p class="disclaimer">
       Disclaimer: MileVantage is an independent business mileage and expense record-keeping application developed by Electrolaze.
-      It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency.
+      It is not affiliated with, endorsed by, or connected to the Internal Revenue Service (IRS) or any government agency. Tax estimates are for planning only — consult a qualified CPA before filing.
     </p>
 
-    <footer>
+    <footer class="site-footer">
       <span>© 2026 Electrolaze · Contact: <a href="mailto:support@milevantage.com">support@milevantage.com</a></span>
       <div>
+        <a href="./calculator/">2026 Calculator</a> ·
+        <a href="./compare/">Compare</a> ·
+        <a href="./beta/">Beta</a> ·
         <a href="./privacy.html">Privacy Policy</a> ·
         <a href="./terms.html">Terms of Service</a> ·
-        <a href="./support.html">Support &amp; Account Deletion</a>
+        <a href="./support.html">Support</a>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      // Interactive Phone UI Preview tabs
+      var tabBtns = document.querySelectorAll(".phone-tab-btn");
+      var panes = document.querySelectorAll(".phone-pane");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panes.forEach(function (p) {
+            p.classList.toggle("active", p.getAttribute("data-pane") === target);
+          });
+        });
+      });
+
+      // Pricing billing toggle
+      var btnYearly = document.getElementById("bill-yearly");
+      var btnMonthly = document.getElementById("bill-monthly");
+      var proPrice = document.getElementById("pro-price");
+      var proNote = document.getElementById("pro-note");
+
+      function setBilling(yearly) {
+        btnYearly.classList.toggle("active", yearly);
+        btnMonthly.classList.toggle("active", !yearly);
+        if (yearly) {
+          proPrice.innerHTML = '$59.99 <span class="price-period">/ year</span>';
+          proNote.textContent = "$5.00/mo billed annually · Save 17% vs. monthly";
+        } else {
+          proPrice.innerHTML = '$5.99 <span class="price-period">/ month</span>';
+          proNote.textContent = "Billed monthly · Switch to Yearly ($59.99/yr) anytime to save 17%";
+        }
+      }
+      if (btnYearly && btnMonthly) {
+        btnYearly.addEventListener("click", function () { setBilling(true); });
+        btnMonthly.addEventListener("click", function () { setBilling(false); });
+      }
+    })();
+  </script>
 </body>
 </html>

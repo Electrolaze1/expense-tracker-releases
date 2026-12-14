@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://milevantage.com/calculator/" />
+  <title>2026 IRS Mileage Deduction &amp; 1099 Tax Savings Calculator — MileVantage</title>
+  <meta name="description" content="Free 2026 IRS mileage deduction and 1099 self-employment tax calculator. Supports 2026 H1 ($0.725/mi) and H2 ($0.760/mi) rates, all 50 US states, QBI, quarterly Form 1040-ES payments, and Standard vs. Actual vehicle costs." />
+  <meta property="og:title" content="2026 IRS Mileage Deduction &amp; 1099 Tax Savings Calculator" />
+  <meta property="og:description" content="Calculate your 2026 IRS mileage write-off ($0.725 H1 / $0.760 H2), 50-state tax savings, quarterly 1040-ES payments, and Standard vs. Actual vehicle costs — 100% free and private." />
+  <meta property="og:image" content="https://milevantage.com/og-card.png" />
+  <meta property="og:url" content="https://milevantage.com/calculator/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 IRS Mileage &amp; 1099 Tax Savings Calculator — MileVantage" />
+  <meta name="twitter:description" content="Free 2026 IRS mileage write-off ($0.725 H1 / $0.760 H2), 50-state tax brackets, quarterly Form 1040-ES payments, and Standard vs. Actual vehicle comparison." />
+  <meta name="twitter:image" content="https://milevantage.com/og-card.png" />
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MileVantage 2026 IRS Mileage & 1099 Tax Savings Calculator",
+    "url": "https://milevantage.com/calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are there two IRS mileage rates in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The IRS sets the 2026 business standard mileage rate at $0.725/mile for January 1 – June 30, 2026 (H1) and $0.760/mile for July 1 – December 31, 2026 (H2). Using the date-matched rate ensures your Schedule C deduction is accurate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I use Standard Mileage or Actual Vehicle Expenses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Standard Mileage method multiplies your business miles by the IRS per-mile rate (plus business parking and tolls). The Actual Vehicle Expenses method multiplies your total annual vehicle costs (fuel, maintenance, insurance, repairs, lease/depreciation) by your business-use percentage. You can compare both side-by-side in this calculator and inside the MileVantage app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When are 2026 Form 1040-ES quarterly estimated taxes due?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For Tax Year 2026, federal Form 1040-ES quarterly estimated payments are due April 15, 2026 (Q1), June 15, 2026 (Q2), September 15, 2026 (Q3), and January 15, 2027 (Q4)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="MileVantage App Icon" />
+        <span>MileVantage</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="./" class="active">2026 Tax Calculator</a>
+        <a href="../compare/">Compare</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../support.html">Support</a>
+        <a href="../beta/" class="nav-cta">Join iOS &amp; Android Beta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="margin-bottom: 28px;">
+      <div class="eyebrow"><span class="dot"></span> 100% Client-Side · Zero Sign-Up · All 50 States</div>
+      <h1>2026 IRS Mileage &amp; 1099 Tax Savings Calculator</h1>
+      <p class="lead">
+        Estimate your 2026 Schedule C mileage deduction using official <strong>H1 ($0.725/mi)</strong> and <strong>H2 ($0.760/mi)</strong> IRS rates, see how much Self-Employment, Federal, and State tax your deductions save, and compare Standard Mileage vs. Actual Vehicle Expenses.
+      </p>
+    </div>
+
+    <div class="calc-layout">
+      <!-- Inputs Panel -->
+      <section class="panel" aria-label="Calculator Inputs">
+        <div class="field-group">
+          <div class="field-label">
+            <label for="rate-mode">2026 IRS Mileage Rate Period</label>
+            <span class="hint" id="rate-hint">$0.760/mi</span>
+          </div>
+          <div class="seg-control" id="rate-mode" role="group" aria-label="2026 IRS Rate Period">
+            <button type="button" data-rate="h2" class="active">H2 2026 ($0.760)</button>
+            <button type="button" data-rate="h1">H1 2026 ($0.725)</button>
+            <button type="button" data-rate="split">50/50 Split ($0.7425)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="miles-input">Business Miles Driven</label>
+            <span class="hint" id="miles-annual-label">15,000 mi / year</span>
+          </div>
+          <div class="seg-control" id="miles-unit" style="margin-bottom: 10px;">
+            <button type="button" data-period="year" class="active">Per Year</button>
+            <button type="button" data-period="week">Per Week</button>
+          </div>
+          <input type="number" id="miles-input" min="0" max="200000" step="100" value="15000" />
+          <input type="range" id="miles-slider" min="0" max="60000" step="250" value="15000" aria-label="Business miles slider" />
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="expenses-input">Other Annual Business Expenses ($)</label>
+            <span class="hint">Tolls, supplies, phone, software, 50% meals</span>
+          </div>
+          <input type="number" id="expenses-input" min="0" max="500000" step="100" value="3200" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="field-group">
+            <div class="field-label">
+              <label for="income-input">Annual 1099 Gross Income ($)</label>
+            </div>
+            <input type="number" id="income-input" min="0" max="2000000" step="1000" value="85000" />
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <label for="filing-status">Filing Status</label>
+            </div>
+            <select id="filing-status">
+              <option value="SINGLE" selected>Single</option>
+              <option value="MARRIED_JOINT">Married Filing Jointly</option>
+              <option value="HEAD_OF_HOUSEHOLD">Head of Household</option>
+              <option value="MARRIED_SEPARATE">Married Filing Separately</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">
+            <label for="state-select">State (2026 Income Tax Schedule)</label>
+            <span class="hint" id="state-rate-label">0% (No State Income Tax)</span>
+          </div>
+          <select id="state-select"></select>
+          <p id="state-note" style="font-size: 0.8rem; color: var(--muted); margin-top: 6px;"></p>
+        </div>
+
+        <div style="padding-top: 14px; border-top: 1px solid var(--border); margin-top: 16px;">
+          <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700; font-size:0.93rem;">
+            <input type="checkbox" id="compare-actual-toggle" style="width:18px; height:18px; accent-color:var(--emerald);" />
+            Compare vs. Actual Vehicle Expenses (Fuel, Insurance, Maintenance)
+          </label>
+          <div id="actual-fields" style="display:none; margin-top: 14px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="field-group" style="margin-bottom:0;">
+                <div class="field-label">
+                  <label for="actual-costs-input">Annual Vehicle Costs ($)</label>
+                </div>
+                <input type="number" id="actual-costs-input" min="0" max="150000" step="250" value="11000" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <div class="field-label">
+                  <label for="biz-use-input">Business-Use %</label>
+                </div>
+                <input type="number" id="biz-use-input" min="1" max="100" step="1" value="80" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Results Panel -->
+      <section class="panel" aria-label="Estimated Tax Results">
+        <div class="result-hero">
+          <div class="phone-hero-label">Total 2026 IRS Deductions</div>
+          <div class="big-num" id="res-total-deduction">$14,600</div>
+          <div style="margin-top: 8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.88rem; color:var(--mint); font-weight:600;">
+            <span id="res-mileage-sub">Mileage: $11,400</span>
+            <span id="res-expense-sub">Expenses: $3,200</span>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-tile">
+            <div class="k">Est. Cash Tax Saved</div>
+            <div class="v accent" id="res-tax-saved">$4,320</div>
+          </div>
+          <div class="metric-tile">
+            <div class="k">Est. Quarterly 1040-ES</div>
+            <div class="v" id="res-quarterly">$4,115</div>
+          </div>
+        </div>
+
+        <div id="actual-comparison-box" style="display:none; background: rgba(16,185,129,0.10); border:1px solid var(--border-strong); border-radius:14px; padding:14px; margin-bottom:16px; font-size:0.89rem;">
+          <strong style="color:var(--mint); display:block; margin-bottom:4px;" id="actual-rec-title">Standard Mileage Saves More</strong>
+          <span id="actual-rec-detail" style="color:var(--text);"></span>
+        </div>
+
+        <table class="breakdown-table" aria-label="2026 Tax Breakdown">
+          <tbody>
+            <tr>
+              <td style="color:var(--muted);">Net Schedule C Profit</td>
+              <td id="row-net-profit">$70,400</td>
+            </tr>
+            <tr>
+              <td style="color:var(--muted);">Self-Employment Tax (15.3%)</td>
+              <td id="row-se-tax">$9,947</td>
+            </tr>
+            <tr>
+              <td style="color:var(--muted);">20% QBI Deduction (Sec. 199A)</td>
+              <td id="row-qbi" style="color:var(--mint);">−$13,085</td>
+            </tr>
+            <tr>
+              <td style="color:var(--muted);">Est. Federal Income Tax</td>
+              <td id="row-fed-tax">$4,540</td>
+            </tr>
+            <tr>
+              <td style="color:var(--muted);" id="row-state-name">Est. State Income Tax</td>
+              <td id="row-state-tax">$0</td>
+            </tr>
+            <tr class="total">
+              <td>Est. Total Annual Tax (<span id="row-eff-rate">20.6%</span> eff.)</td>
+              <td id="row-total-tax">$14,487</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:0.83rem; color:var(--muted);">
+          <strong style="color:var(--text);">2026 IRS Form 1040-ES Deadlines:</strong>
+          Apr 15, 2026 · Jun 15, 2026 · Sep 15, 2026 · Jan 15, 2027
+        </div>
+
+        <div class="btn-row" style="margin-top: 18px;">
+          <button type="button" class="btn btn-secondary" id="copy-summary-btn" style="flex:1;">Copy Estimate Summary</button>
+          <a class="btn btn-primary" href="../beta/" style="flex:1;">Track Automatically in App →</a>
+        </div>
+        <p id="copy-feedback" style="font-size:0.82rem; color:var(--mint); margin-top:8px; min-height:18px;"></p>
+      </section>
+    </div>
+
+    <!-- Calculator FAQ -->
+    <section class="section">
+      <div class="section-header centered">
+        <div class="eyebrow">2026 Mileage &amp; 1099 Guide</div>
+        <h2>How the 2026 IRS Mileage Deduction Works</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why does 2026 have two different IRS mileage rates ($0.725 and $0.760)?</summary>
+          <p>For Tax Year 2026, the IRS business standard mileage rate is <strong>$0.725/mile</strong> for drives taken January 1 – June 30, 2026 and <strong>$0.760/mile</strong> for drives taken July 1 – December 31, 2026. MileVantage automatically matches each logged drive to the exact effective IRS rate for its date.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What records does the IRS require for a mileage deduction?</summary>
+          <p>IRS Publication 463 requires a contemporaneous log showing the date, business purpose, starting and ending locations, business miles driven for each trip, and your vehicle's total annual mileage (start and end odometer readings). MileVantage captures all of these automatically and packages them into an accountant-ready Schedule C PDF &amp; ZIP bundle.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I deduct tolls and parking on top of the standard mileage rate?</summary>
+          <p>Yes. Business-related parking fees and highway tolls are separately deductible in addition to the IRS standard mileage rate. MileVantage even detects toll roads along your route and prompts you to log them in one tap.</p>
+        </details>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      Disclaimer: This calculator provides planning estimates based on IRS Rev. Proc. 2025-32 (Tax Year 2026 federal brackets), Self-Employment tax rules (15.3% on 92.35% net earnings up to the $184,500 Social Security wage base), Section 199A QBI (20%), and 2026 state income tax schedules. It does not constitute tax or legal advice — consult a CPA before submitting Form 1040-ES or filing your return.
+    </p>
+
+    <footer class="site-footer">
+      <span>© 2026 Electrolaze · <a href="mailto:support@milevantage.com">support@milevantage.com</a></span>
+      <div>
+        <a href="../">Home</a> ·
+        <a href="../compare/">Compare</a> ·
+        <a href="../beta/">Beta</a> ·
+        <a href="../privacy.html">Privacy Policy</a> ·
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var RATE_H1 = 0.725;
+      var RATE_H2 = 0.760;
+      var SS_WAGE_BASE = 184500;
+
+      var FED_STD_DED = {
+        SINGLE: 16100,
+        MARRIED_JOINT: 32200,
+        MARRIED_SEPARATE: 16100,
+        HEAD_OF_HOUSEHOLD: 24150
+      };
+
+      var FED_BRACKETS = {
+        SINGLE: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [Infinity, 0.37]],
+        MARRIED_JOINT: [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [Infinity, 0.37]],
+        MARRIED_SEPARATE: [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [Infinity, 0.37]],
+        HEAD_OF_HOUSEHOLD: [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [Infinity, 0.37]]
+      };
+
+      // All 50 US states + DC (2026 schedules mirroring MileVantage UsStateTaxCatalog)
+      // Format: [code, name, label, stdSingle, stdMFJ, stdHoH, doublesForMFJ, bracketsSingle, note]
+      var STATES = [
+        ["TX", "Texas", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
+        ["AL", "Alabama", "2.0% – 5.0% Progressive", 3000, 8500, 5200, true, [[500,0.02],[3000,0.04],[Infinity,0.05]], "Alabama also allows deducting federal income tax paid on your state return."],
+        ["AK", "Alaska", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
+        ["AZ", "Arizona", "Flat 2.50%", 16100, 32200, 24150, false, [[Infinity,0.025]], "Flat 2.50% rate; conforms to federal standard deduction."],
+        ["AR", "Arkansas", "2.0% – 3.9% Progressive", 2410, 4820, 2410, false, [[4600,0.02],[Infinity,0.039]], "2026 top rate of 3.9% applies above $4,600 taxable income."],
+        ["CA", "California", "1.0% – 13.3% Progressive", 5706, 11412, 11412, true, [[10756,0.01],[25499,0.02],[40245,0.04],[55866,0.06],[70606,0.08],[360659,0.093],[432787,0.103],[721314,0.113],[1000000,0.123],[Infinity,0.133]], "CA quarterly payments follow a 30%/40%/0%/30% schedule."],
+        ["CO", "Colorado", "Flat 4.40%", 16100, 32200, 24150, false, [[Infinity,0.044]], "Flat 4.40% rate on federal taxable income."],
+        ["CT", "Connecticut", "2.0% – 6.99% Progressive", 15000, 24000, 19000, true, [[10000,0.02],[50000,0.045],[100000,0.055],[200000,0.06],[250000,0.065],[500000,0.069],[Infinity,0.0699]], "Progressive 2%–6.99% schedule."],
+        ["DE", "Delaware", "2.2% – 6.6% Progressive", 3250, 6500, 3250, false, [[2000,0],[5000,0.022],[10000,0.039],[20000,0.048],[25000,0.052],[60000,0.0555],[Infinity,0.066]], "First $2,000 taxed at 0%; top rate 6.6% over $60,000."],
+        ["DC", "District of Columbia", "4.0% – 10.75% Progressive", 16100, 32200, 24150, false, [[10000,0.04],[40000,0.06],[60000,0.065],[250000,0.085],[500000,0.0925],[1000000,0.0975],[Infinity,0.1075]], "Conforms to federal standard deduction."],
+        ["FL", "Florida", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
+        ["GA", "Georgia", "Flat 5.09%", 12000, 24000, 12000, false, [[Infinity,0.0509]], "2026 flat 5.09% rate with $12,000 single / $24,000 MFJ standard deduction."],
+        ["HI", "Hawaii", "1.4% – 11.0% Progressive", 4400, 8800, 6424, true, [[9600,0.014],[14400,0.032],[19200,0.055],[24000,0.064],[36000,0.068],[48000,0.072],[125000,0.076],[175000,0.079],[225000,0.0825],[275000,0.09],[325000,0.10],[Infinity,0.11]], "Hawaii also levies a separate General Excise Tax (GET ~4%–4.5%) on 1099 gross receipts."],
+        ["ID", "Idaho", "Flat 5.30%", 16100, 32200, 24150, false, [[Infinity,0.053]], "2026 flat 5.30% rate; conforms to federal standard deduction."],
+        ["IL", "Illinois", "Flat 4.95%", 2850, 5700, 2850, false, [[Infinity,0.0495]], "Flat 4.95% rate with personal exemption allowance."],
+        ["IN", "Indiana", "Flat 2.95%", 1000, 2000, 1000, false, [[Infinity,0.0295]], "2026 flat 2.95% state rate (counties also add ~1%–3% local tax)."],
+        ["IA", "Iowa", "Flat 3.80%", 0, 0, 0, false, [[Infinity,0.038]], "2026 flat 3.80% rate on Iowa taxable income."],
+        ["KS", "Kansas", "5.2% – 5.58% Progressive", 3605, 8240, 6180, true, [[23000,0.052],[Infinity,0.0558]], "Two-bracket 2026 schedule (5.2% / 5.58%)."],
+        ["KY", "Kentucky", "Flat 3.50%", 3360, 6720, 3360, false, [[Infinity,0.035]], "2026 flat 3.50% state rate; local occupational taxes may apply."],
+        ["LA", "Louisiana", "Flat 3.00%", 12500, 25000, 12500, false, [[Infinity,0.03]], "2026 flat 3.00% rate with $12,500 single / $25,000 MFJ standard deduction."],
+        ["ME", "Maine", "5.8% – 7.15% Progressive", 16100, 32200, 24150, true, [[26800,0.058],[63450,0.0675],[Infinity,0.0715]], "Conforms to federal standard deduction."],
+        ["MD", "Maryland", "2.0% – 5.75% Progressive", 2800, 5600, 5600, false, [[1000,0.02],[2000,0.03],[3000,0.04],[100000,0.0475],[125000,0.05],[150000,0.0525],[250000,0.055],[Infinity,0.0575]], "Maryland counties also add a local income tax (2.25%–3.20%)."],
+        ["MA", "Massachusetts", "5.0% Flat (+4% > $1.08M)", 4400, 8800, 6800, false, [[1083150,0.05],[Infinity,0.09]], "5.0% flat rate plus 4% surtax above ~$1.08M."],
+        ["MI", "Michigan", "Flat 4.25%", 5800, 11600, 5800, false, [[Infinity,0.0425]], "Flat 4.25% state rate; some cities add local tax."],
+        ["MN", "Minnesota", "5.35% – 9.85% Progressive", 15400, 30800, 23100, true, [[32570,0.0535],[106990,0.068],[198630,0.0785],[Infinity,0.0985]], "Four-bracket progressive schedule."],
+        ["MS", "Mississippi", "Flat 4.00% (> $10k)", 12300, 24600, 13400, false, [[Infinity,0.04]], "2026 flat 4.00% rate above $10,000 exemption + standard deduction."],
+        ["MO", "Missouri", "2.0% – 4.7% Progressive", 16100, 32200, 24150, false, [[1313,0],[2626,0.02],[3939,0.025],[5252,0.03],[6565,0.035],[7878,0.04],[9191,0.045],[Infinity,0.047]], "2026 top rate 4.7%; conforms to federal standard deduction."],
+        ["MT", "Montana", "4.7% – 5.65% Progressive", 16100, 32200, 24150, true, [[47500,0.047],[Infinity,0.0565]], "Two-bracket 2026 schedule (4.7% / 5.65%)."],
+        ["NE", "Nebraska", "2.46% – 4.55% Progressive", 8600, 17200, 12600, true, [[4030,0.0246],[24120,0.0351],[38870,0.0455],[Infinity,0.0455]], "2026 top rate cut to 4.55%."],
+        ["NV", "Nevada", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
+        ["NH", "New Hampshire", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state tax on wages, self-employment income, or interest/dividends (0%)."],
+        ["NJ", "New Jersey", "1.4% – 10.75% Progressive", 1000, 2000, 1000, false, [[20000,0.014],[35000,0.0175],[40000,0.035],[75000,0.05525],[500000,0.0637],[1000000,0.0897],[Infinity,0.1075]], "Uses $1,000 personal exemption per filer."],
+        ["NM", "New Mexico", "1.5% – 5.9% Progressive", 16100, 32200, 24150, true, [[5500,0.015],[16500,0.032],[33500,0.043],[66500,0.047],[210000,0.049],[Infinity,0.059]], "NM Gross Receipts Tax (GRT) may separately apply to 1099 services."],
+        ["NY", "New York", "4.0% – 10.9% Progressive", 8000, 16050, 11200, true, [[8500,0.04],[11700,0.045],[13900,0.0525],[80650,0.055],[215400,0.06],[1077550,0.0685],[5000000,0.0965],[25000000,0.103],[Infinity,0.109]], "State tax only; NYC & Yonkers add local income tax."],
+        ["NC", "North Carolina", "Flat 3.99%", 12750, 25500, 19125, false, [[Infinity,0.0399]], "2026 flat 3.99% rate."],
+        ["ND", "North Dakota", "0% – 2.5% Progressive", 16100, 32200, 24150, true, [[48475,0],[244825,0.0195],[Infinity,0.025]], "0% on first $48,475 single taxable income."],
+        ["OH", "Ohio", "Flat 2.75% (> $26,050)", 0, 0, 0, false, [[26050,0],[Infinity,0.0275]], "0% up to $26,050; flat 2.75% above (Ohio Business Income Deduction may reduce further)."],
+        ["OK", "Oklahoma", "0.25% – 4.5% Progressive", 6350, 12700, 9350, true, [[1000,0.0025],[2500,0.0075],[Infinity,0.045]], "2026 top rate 4.5%."],
+        ["OR", "Oregon", "4.75% – 9.9% Progressive", 2800, 5600, 4510, true, [[4400,0.0475],[11050,0.0675],[125000,0.0875],[Infinity,0.099]], "Oregon also allows a partial federal tax subtraction."],
+        ["PA", "Pennsylvania", "Flat 3.07%", 0, 0, 0, false, [[Infinity,0.0307]], "Flat 3.07% on net business profit; local EIT (~1%–3.75%) may apply."],
+        ["RI", "Rhode Island", "3.75% – 5.99% Progressive", 11150, 22300, 16725, false, [[79900,0.0375],[181650,0.0475],[Infinity,0.0599]], "Three-bracket schedule (3.75% / 4.75% / 5.99%)."],
+        ["SC", "South Carolina", "3.0% – 6.0% Progressive", 16100, 32200, 24150, false, [[3560,0],[18230,0.03],[Infinity,0.06]], "2026 top rate cut to 6.0%."],
+        ["SD", "South Dakota", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
+        ["TN", "Tennessee", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
+        ["UT", "Utah", "Flat 4.45%", 0, 0, 0, false, [[Infinity,0.0445]], "2026 flat 4.45% rate."],
+        ["VT", "Vermont", "3.35% – 8.75% Progressive", 7550, 15100, 11350, true, [[48400,0.0335],[117250,0.066],[244650,0.076],[Infinity,0.0875]], "Four-bracket progressive schedule."],
+        ["VA", "Virginia", "2.0% – 5.75% Progressive", 8500, 17000, 8500, false, [[3000,0.02],[5000,0.03],[17000,0.05],[Infinity,0.0575]], "Top rate 5.75% above $17,000 taxable income."],
+        ["WA", "Washington", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%). Separate WA B&O tax may apply."],
+        ["WV", "West Virginia", "2.22% – 4.82% Progressive", 2000, 4000, 2000, false, [[10000,0.0222],[25000,0.0296],[40000,0.0333],[60000,0.0444],[Infinity,0.0482]], "Five-bracket schedule using $2,000 personal exemption per filer."],
+        ["WI", "Wisconsin", "3.5% – 7.65% Progressive", 13560, 25110, 17510, true, [[14680,0.035],[29370,0.044],[323290,0.053],[Infinity,0.0765]], "Four-bracket progressive schedule."],
+        ["WY", "Wyoming", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."]
+      ];
+
+      STATES.sort(function (a, b) { return a[1].localeCompare(b[1]); });
+
+      var stateSelect = document.getElementById("state-select");
+      STATES.forEach(function (st) {
+        var opt = document.createElement("option");
+        opt.value = st[0];
+        opt.textContent = st[1] + " (" + st[2] + ")";
+        if (st[0] === "TX") opt.selected = true;
+        stateSelect.appendChild(opt);
+      });
+
+      var rateMode = "h2";
+      var milesPeriod = "year";
+
+      var milesInput = document.getElementById("miles-input");
+      var milesSlider = document.getElementById("miles-slider");
+      var expensesInput = document.getElementById("expenses-input");
+      var incomeInput = document.getElementById("income-input");
+      var filingSelect = document.getElementById("filing-status");
+      var compareToggle = document.getElementById("compare-actual-toggle");
+      var actualFields = document.getElementById("actual-fields");
+      var actualCostsInput = document.getElementById("actual-costs-input");
+      var bizUseInput = document.getElementById("biz-use-input");
+
+      function fmtMoney(n) {
+        return "$" + Math.round(Math.max(0, n)).toLocaleString("en-US");
+      }
+
+      function calcProgressive(taxable, brackets, scale) {
+        if (taxable <= 0 || !brackets.length) return 0;
+        var prev = 0;
+        var tax = 0;
+        for (var i = 0; i < brackets.length; i++) {
+          var upper = brackets[i][0] === Infinity ? Infinity : brackets[i][0] * scale;
+          var rate = brackets[i][1];
+          if (taxable <= prev) break;
+          var amt = Math.min(taxable, upper) - prev;
+          if (amt > 0) tax += amt * rate;
+          prev = upper;
+        }
+        return tax;
+      }
+
+      function computeTax(grossIncome, totalDeductions, status, stateRule) {
+        var netProfit = Math.max(0, grossIncome - totalDeductions);
+        var seEarnings = netProfit * 0.9235;
+        var ssTax = Math.min(seEarnings, SS_WAGE_BASE) * 0.124;
+        var medTax = seEarnings * 0.029;
+        var addlMedThresh = status === "MARRIED_JOINT" ? 250000 : (status === "MARRIED_SEPARATE" ? 125000 : 200000);
+        var addlMed = Math.max(0, seEarnings - addlMedThresh) * 0.009;
+        var seTax = ssTax + medTax + addlMed;
+        var halfSe = seTax * 0.5;
+        var agi = Math.max(0, netProfit - halfSe);
+        var stdDed = FED_STD_DED[status] || 16100;
+        var preQbiTaxable = Math.max(0, agi - stdDed);
+        var qbi = Math.min(agi * 0.20, preQbiTaxable * 0.20);
+        var fedTaxable = Math.max(0, preQbiTaxable - qbi);
+        var fedTax = calcProgressive(fedTaxable, FED_BRACKETS[status] || FED_BRACKETS.SINGLE, 1);
+
+        var stStd = status === "MARRIED_JOINT" ? stateRule[4] : (status === "HEAD_OF_HOUSEHOLD" ? stateRule[5] : stateRule[3]);
+        var stTaxable = Math.max(0, agi - stStd);
+        var stScale = (status === "MARRIED_JOINT" && stateRule[6]) ? 2 : 1;
+        var stTax = calcProgressive(stTaxable, stateRule[7], stScale);
+        var totalTax = seTax + fedTax + stTax;
+
+        return {
+          netProfit: netProfit,
+          seTax: seTax,
+          qbi: qbi,
+          fedTax: fedTax,
+          stTax: stTax,
+          totalTax: totalTax
+        };
+      }
+
+      var lastSummary = "";
+
+      function recalculate() {
+        var rate = rateMode === "h1" ? RATE_H1 : (rateMode === "split" ? (RATE_H1 + RATE_H2) / 2 : RATE_H2);
+        document.getElementById("rate-hint").textContent = "$" + rate.toFixed(rateMode === "split" ? 4 : 3) + "/mi";
+
+        var rawMiles = Math.max(0, parseFloat(milesInput.value) || 0);
+        var annualMiles = milesPeriod === "week" ? rawMiles * 52 : rawMiles;
+        document.getElementById("miles-annual-label").textContent = Math.round(annualMiles).toLocaleString("en-US") + " mi / year";
+
+        var expenses = Math.max(0, parseFloat(expensesInput.value) || 0);
+        var income = Math.max(0, parseFloat(incomeInput.value) || 0);
+        var status = filingSelect.value;
+        var stCode = stateSelect.value;
+        var stRule = STATES.find(function (s) { return s[0] === stCode; }) || STATES[0];
+
+        document.getElementById("state-rate-label").textContent = stRule[2];
+        document.getElementById("state-note").textContent = stRule[8];
+
+        var mileageDed = annualMiles * rate;
+        var totalDed = mileageDed + expenses;
+
+        var withDed = computeTax(income, totalDed, status, stRule);
+        var withoutDed = computeTax(income, 0, status, stRule);
+        var taxSaved = Math.max(0, withoutDed.totalTax - withDed.totalTax);
+        var effRate = income > 0 ? (withDed.totalTax / income) * 100 : 0;
+
+        document.getElementById("res-total-deduction").textContent = fmtMoney(totalDed);
+        document.getElementById("res-mileage-sub").textContent = "Mileage: " + fmtMoney(mileageDed);
+        document.getElementById("res-expense-sub").textContent = "Expenses: " + fmtMoney(expenses);
+        document.getElementById("res-tax-saved").textContent = fmtMoney(taxSaved);
+        document.getElementById("res-quarterly").textContent = fmtMoney(withDed.totalTax / 4);
+
+        document.getElementById("row-net-profit").textContent = fmtMoney(withDed.netProfit);
+        document.getElementById("row-se-tax").textContent = fmtMoney(withDed.seTax);
+        document.getElementById("row-qbi").textContent = "−" + fmtMoney(withDed.qbi);
+        document.getElementById("row-fed-tax").textContent = fmtMoney(withDed.fedTax);
+        document.getElementById("row-state-name").textContent = "Est. " + stRule[1] + " Income Tax";
+        document.getElementById("row-state-tax").textContent = fmtMoney(withDed.stTax);
+        document.getElementById("row-eff-rate").textContent = effRate.toFixed(1) + "%";
+        document.getElementById("row-total-tax").textContent = fmtMoney(withDed.totalTax);
+
+        var actualBox = document.getElementById("actual-comparison-box");
+        if (compareToggle.checked) {
+          actualFields.style.display = "block";
+          actualBox.style.display = "block";
+          var rawActual = Math.max(0, parseFloat(actualCostsInput.value) || 0);
+          var bizPct = Math.min(100, Math.max(1, parseFloat(bizUseInput.value) || 80));
+          var actualDed = rawActual * (bizPct / 100);
+          var diff = Math.abs(mileageDed - actualDed);
+          if (mileageDed >= actualDed) {
+            document.getElementById("actual-rec-title").textContent = "Standard Mileage Deduction is higher by " + fmtMoney(diff);
+            document.getElementById("actual-rec-detail").textContent = "Standard Mileage (" + fmtMoney(mileageDed) + ") beats Actual Vehicle Expenses (" + fmtMoney(actualDed) + " at " + bizPct + "% business use).";
+          } else {
+            document.getElementById("actual-rec-title").textContent = "Actual Vehicle Expenses is higher by " + fmtMoney(diff);
+            document.getElementById("actual-rec-detail").textContent = "Actual Vehicle Expenses (" + fmtMoney(actualDed) + " at " + bizPct + "% business use) beats Standard Mileage (" + fmtMoney(mileageDed) + ").";
+          }
+        } else {
+          actualFields.style.display = "none";
+          actualBox.style.display = "none";
+        }
+
+        lastSummary = [
+          "2026 IRS Mileage & 1099 Tax Estimate (MileVantage)",
+          "Business Miles: " + Math.round(annualMiles).toLocaleString("en-US") + " mi @ $" + rate.toFixed(rateMode === "split" ? 4 : 3) + "/mi = " + fmtMoney(mileageDed),
+          "Other Business Expenses: " + fmtMoney(expenses),
+          "Total 2026 IRS Deductions: " + fmtMoney(totalDed),
+          "Estimated Cash Tax Saved: " + fmtMoney(taxSaved),
+          "Estimated Annual Tax (" + stRule[1] + "): " + fmtMoney(withDed.totalTax) + " (" + effRate.toFixed(1) + "% eff.)",
+          "Estimated Quarterly 1040-ES Payment: " + fmtMoney(withDed.totalTax / 4),
+          "https://milevantage.com/calculator/"
+        ].join("\n");
+      }
+
+      document.querySelectorAll("#rate-mode button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          rateMode = btn.getAttribute("data-rate");
+          document.querySelectorAll("#rate-mode button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          recalculate();
+        });
+      });
+
+      document.querySelectorAll("#miles-unit button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-period");
+          if (next === milesPeriod) return;
+          var cur = parseFloat(milesInput.value) || 0;
+          if (next === "week") {
+            var wk = Math.round(cur / 52);
+            milesSlider.max = 1200;
+            milesSlider.step = 10;
+            milesInput.value = wk;
+            milesSlider.value = Math.min(1200, wk);
+          } else {
+            var yr = Math.round(cur * 52);
+            milesSlider.max = 60000;
+            milesSlider.step = 250;
+            milesInput.value = yr;
+            milesSlider.value = Math.min(60000, yr);
+          }
+          milesPeriod = next;
+          document.querySelectorAll("#miles-unit button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          recalculate();
+        });
+      });
+
+      milesInput.addEventListener("input", function () {
+        milesSlider.value = Math.min(Number(milesSlider.max), Math.max(0, Number(milesInput.value) || 0));
+        recalculate();
+      });
+      milesSlider.addEventListener("input", function () {
+        milesInput.value = milesSlider.value;
+        recalculate();
+      });
+      [expensesInput, incomeInput, filingSelect, stateSelect, compareToggle, actualCostsInput, bizUseInput].forEach(function (el) {
+        el.addEventListener("input", recalculate);
+        el.addEventListener("change", recalculate);
+      });
+
+      document.getElementById("copy-summary-btn").addEventListener("click", function () {
+        var fb = document.getElementById("copy-feedback");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(function () {
+            fb.textContent = "Copied estimate summary to clipboard!";
+            setTimeout(function () { fb.textContent = ""; }, 3000);
+          });
+        }
+      });
+
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
