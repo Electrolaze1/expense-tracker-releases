@@ -561,17 +561,18 @@ h3 {
   margin-top: 14px;
 }
 .check-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
+  position: relative;
+  padding-left: 21px;
   font-size: 0.93rem;
   color: #daf2e8;
 }
 .check-list li::before {
   content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
   color: var(--emerald-bright);
   font-weight: 800;
-  flex-shrink: 0;
 }
 
 /* FAQ Accordion */
