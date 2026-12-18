@@ -410,12 +410,12 @@
       function computeTax(grossIncome, totalDeductions, status, stateRule) {
         var netProfit = Math.max(0, grossIncome - totalDeductions);
         var seEarnings = netProfit * 0.9235;
-        var ssTax = Math.min(seEarnings, SS_WAGE_BASE) * 0.124;
-        var medTax = seEarnings * 0.029;
+        var ssTax = seEarnings >= 400 ? Math.min(seEarnings, SS_WAGE_BASE) * 0.124 : 0;
+        var medTax = seEarnings >= 400 ? seEarnings * 0.029 : 0;
         var addlMedThresh = status === "MARRIED_JOINT" ? 250000 : (status === "MARRIED_SEPARATE" ? 125000 : 200000);
-        var addlMed = Math.max(0, seEarnings - addlMedThresh) * 0.009;
+        var addlMed = seEarnings >= 400 ? Math.max(0, seEarnings - addlMedThresh) * 0.009 : 0;
         var seTax = ssTax + medTax + addlMed;
-        var halfSe = seTax * 0.5;
+        var halfSe = (ssTax + medTax) * 0.5;
         var agi = Math.max(0, netProfit - halfSe);
         var stdDed = FED_STD_DED[status] || 16100;
         var preQbiTaxable = Math.max(0, agi - stdDed);
@@ -486,7 +486,8 @@
           actualFields.style.display = "block";
           actualBox.style.display = "block";
           var rawActual = Math.max(0, parseFloat(actualCostsInput.value) || 0);
-          var bizPct = Math.min(100, Math.max(1, parseFloat(bizUseInput.value) || 80));
+          var parsedBiz = parseFloat(bizUseInput.value);
+          var bizPct = Number.isFinite(parsedBiz) ? Math.min(100, Math.max(0, parsedBiz)) : 80;
           var actualDed = rawActual * (bizPct / 100);
           var diff = Math.abs(mileageDed - actualDed);
           if (mileageDed >= actualDed) {
