@@ -97,13 +97,13 @@
       <section class="panel" aria-label="Calculator Inputs">
         <div class="field-group">
           <div class="field-label">
-            <label for="rate-mode">2026 IRS Mileage Rate Period</label>
+            <span id="rate-mode-label">2026 IRS Mileage Rate Period</span>
             <span class="hint" id="rate-hint">$0.760/mi</span>
           </div>
-          <div class="seg-control" id="rate-mode" role="group" aria-label="2026 IRS Rate Period">
-            <button type="button" data-rate="h2" class="active">H2 2026 ($0.760)</button>
-            <button type="button" data-rate="h1">H1 2026 ($0.725)</button>
-            <button type="button" data-rate="split">50/50 Split ($0.7425)</button>
+          <div class="seg-control" id="rate-mode" role="group" aria-labelledby="rate-mode-label">
+            <button type="button" data-rate="h2" class="active" aria-pressed="true">H2 2026 ($0.760)</button>
+            <button type="button" data-rate="h1" aria-pressed="false">H1 2026 ($0.725)</button>
+            <button type="button" data-rate="split" aria-pressed="false">50/50 Split ($0.7425)</button>
           </div>
         </div>
 
@@ -112,9 +112,9 @@
             <label for="miles-input">Business Miles Driven</label>
             <span class="hint" id="miles-annual-label">15,000 mi / year</span>
           </div>
-          <div class="seg-control" id="miles-unit" style="margin-bottom: 10px;">
-            <button type="button" data-period="year" class="active">Per Year</button>
-            <button type="button" data-period="week">Per Week</button>
+          <div class="seg-control" id="miles-unit" role="group" aria-label="Mileage period" style="margin-bottom: 10px;">
+            <button type="button" data-period="year" class="active" aria-pressed="true">Per Year</button>
+            <button type="button" data-period="week" aria-pressed="false">Per Week</button>
           </div>
           <input type="number" id="miles-input" min="0" max="200000" step="100" value="15000" />
           <input type="range" id="miles-slider" min="0" max="60000" step="250" value="15000" aria-label="Business miles slider" />
@@ -128,7 +128,7 @@
           <input type="number" id="expenses-input" min="0" max="500000" step="100" value="3200" />
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="two-col-grid">
           <div class="field-group">
             <div class="field-label">
               <label for="income-input">Annual 1099 Gross Income ($)</label>
@@ -163,7 +163,7 @@
             Compare vs. Actual Vehicle Expenses (Fuel, Insurance, Maintenance)
           </label>
           <div id="actual-fields" style="display:none; margin-top: 14px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="two-col-grid">
               <div class="field-group" style="margin-bottom:0;">
                 <div class="field-label">
                   <label for="actual-costs-input">Annual Vehicle Costs ($)</label>
@@ -195,11 +195,11 @@
         <div class="result-metrics">
           <div class="metric-tile">
             <div class="k">Est. Cash Tax Saved</div>
-            <div class="v accent" id="res-tax-saved">$4,320</div>
+            <div class="v accent" id="res-tax-saved">$3,365</div>
           </div>
           <div class="metric-tile">
             <div class="k">Est. Quarterly 1040-ES</div>
-            <div class="v" id="res-quarterly">$4,115</div>
+            <div class="v" id="res-quarterly">$3,609</div>
           </div>
         </div>
 
@@ -220,19 +220,19 @@
             </tr>
             <tr>
               <td style="color:var(--muted);">20% QBI Deduction (Sec. 199A)</td>
-              <td id="row-qbi" style="color:var(--mint);">−$13,085</td>
+              <td id="row-qbi" style="color:var(--mint);">−$9,865</td>
             </tr>
             <tr>
               <td style="color:var(--muted);">Est. Federal Income Tax</td>
-              <td id="row-fed-tax">$4,540</td>
+              <td id="row-fed-tax">$4,487</td>
             </tr>
             <tr>
-              <td style="color:var(--muted);" id="row-state-name">Est. State Income Tax</td>
+              <td style="color:var(--muted);" id="row-state-name">Est. Texas Income Tax</td>
               <td id="row-state-tax">$0</td>
             </tr>
             <tr class="total">
-              <td>Est. Total Annual Tax (<span id="row-eff-rate">20.6%</span> eff.)</td>
-              <td id="row-total-tax">$14,487</td>
+              <td>Est. Total Annual Tax (<span id="row-eff-rate">17.0%</span> eff.)</td>
+              <td id="row-total-tax">$14,435</td>
             </tr>
           </tbody>
         </table>
@@ -283,7 +283,8 @@
         <a href="../compare/">Compare</a> ·
         <a href="../beta/">Beta</a> ·
         <a href="../privacy.html">Privacy Policy</a> ·
-        <a href="../terms.html">Terms of Service</a>
+        <a href="../terms.html">Terms of Service</a> ·
+        <a href="../support.html">Support</a>
       </div>
     </footer>
   </main>
@@ -517,7 +518,11 @@
       document.querySelectorAll("#rate-mode button").forEach(function (btn) {
         btn.addEventListener("click", function () {
           rateMode = btn.getAttribute("data-rate");
-          document.querySelectorAll("#rate-mode button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll("#rate-mode button").forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
           recalculate();
         });
       });
@@ -541,7 +546,11 @@
             milesSlider.value = Math.min(60000, yr);
           }
           milesPeriod = next;
-          document.querySelectorAll("#miles-unit button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll("#miles-unit button").forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
           recalculate();
         });
       });
@@ -561,11 +570,32 @@
 
       document.getElementById("copy-summary-btn").addEventListener("click", function () {
         var fb = document.getElementById("copy-feedback");
+        function showFeedback(msg) {
+          fb.textContent = msg;
+          setTimeout(function () { fb.textContent = ""; }, 3000);
+        }
+        function fallbackCopy() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = lastSummary;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            showFeedback(ok ? "Copied estimate summary to clipboard!" : "Unable to copy automatically — please select and copy manually.");
+          } catch (e) {
+            showFeedback("Unable to copy automatically — please select and copy manually.");
+          }
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(lastSummary).then(function () {
-            fb.textContent = "Copied estimate summary to clipboard!";
-            setTimeout(function () { fb.textContent = ""; }, 3000);
-          });
+            showFeedback("Copied estimate summary to clipboard!");
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
         }
       });
 

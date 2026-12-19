@@ -365,8 +365,8 @@
 
       <div style="text-align: center;">
         <div class="billing-toggle" role="group" aria-label="Billing interval">
-          <button type="button" id="bill-yearly" class="active">Yearly <span class="save-badge">Save 17%</span></button>
-          <button type="button" id="bill-monthly">Monthly</button>
+          <button type="button" id="bill-yearly" class="active" aria-pressed="true">Yearly <span class="save-badge">Save 17%</span></button>
+          <button type="button" id="bill-monthly" aria-pressed="false">Monthly</button>
         </div>
       </div>
 
@@ -486,6 +486,8 @@
       function setBilling(yearly) {
         btnYearly.classList.toggle("active", yearly);
         btnMonthly.classList.toggle("active", !yearly);
+        btnYearly.setAttribute("aria-pressed", yearly ? "true" : "false");
+        btnMonthly.setAttribute("aria-pressed", !yearly ? "true" : "false");
         if (yearly) {
           proPrice.innerHTML = '$59.99 <span class="price-period">/ year</span>';
           proNote.textContent = "$5.00/mo billed annually · Save 17% vs. monthly";
