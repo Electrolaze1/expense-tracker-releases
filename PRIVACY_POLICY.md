@@ -1,6 +1,6 @@
 # Privacy Policy — MileVantage
 
-**Effective Date:** December 1, 2026
+**Effective Date:** December 21, 2026
 **Developer:** Electrolaze
 **Android Package:** `com.electrolaze.expensetracker`
 **iOS Bundle ID:** `com.electrolaze.mileledger`
@@ -14,23 +14,31 @@
 MileVantage is designed to keep your financial and location records private and under your direct control.
 
 - **Local-first by default:** All trips, stops, legs, business expenses, receipt photos/PDFs, vehicles, odometer snapshots, saved locations, and preferences are stored locally on your device in an on-device database and app-private storage.
-- **Optional Cloud Sync account:** If you choose to create a MileVantage account, your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
-- **No ads, ad tracking, or data selling:** We do not display advertisements, integrate third-party ad/tracking SDKs, or sell or share your personal data with third parties.
+- **Optional Cloud Sync account:** If you choose to create a MileVantage account (via Google Sign-In, Sign in with Apple, or email and password), your account credentials, subscription/trial status, and — when on an active 7-day trial, Pro plan, or complimentary access — your synced trips, expenses, vehicles, odometer readings, job profiles, and receipt images are stored privately in Supabase (encrypted in transit via TLS and protected by per-user Row-Level Security) solely to sync across your Android and iOS devices.
+- **No ads, ad tracking, or data selling:** We do not display advertisements, integrate third-party advertising or cross-app tracking SDKs, or sell or share your personal data with third parties.
+- **Optional anonymized crash & reliability diagnostics:** To quickly detect crashes, ANRs, and sync or routing errors, MileVantage collects scrubbed, anonymized crash reports (via Sentry) and coarse product-reliability counts (such as onboarding completion or which Pro upgrade screen was opened). **Zero GPS coordinates, street addresses, receipt text, dollar amounts, emails, or device identifiers are ever included**, and you can opt out anytime in-app via **Settings → Share Anonymous Crash & Diagnostics**.
 
 ---
 
 ## 2. Permissions & How Data Is Used
 
 ### Location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE_LOCATION`, and iOS CoreLocation)
-- Used solely to measure business mileage, detect driving stops, resolve street addresses for your trip log, and optionally alert you when leaving or arriving at a Home address you configure.
-- **Background location** is used only while you actively track a trip or if you explicitly enable Home geofence reminders, so tracking continues accurately when your screen is off.
+- Used solely to measure business mileage, detect driving stops, resolve street addresses for your trip log, and — if you enable **Track Every Drive** or **Home Base** reminders — passively detect drive starts/stops and Home departures or arrivals in the background.
+- **Background location** is used while actively tracking a drive and, when opted in, for automatic drive detection and Home Base geofencing.
 
 ### Camera & Photos / Storage (via System Pickers)
 - Used only when you choose to take a photo of a receipt or import a receipt image/PDF.
 - **On-device OCR:** Receipt text recognition runs **100% offline on your device**. Receipt photos are uploaded to your private cloud storage bucket only if you sign in and use MileVantage Pro cloud sync.
 
+### Microphone & Speech Recognition (Optional)
+- Optional and used only when you tap the microphone button for **1-Tap Voice Logging** of business expenses or drive purposes.
+- Speech-to-text transcription is processed using your device's built-in speech recognizer; MileVantage never records, stores, or uploads audio recordings to any server.
+
 ### Bluetooth (Android Optional)
 - Optional and used only if you enable the **Car Bluetooth Auto-Trigger** feature to detect when your phone connects to or disconnects from a car stereo you select.
+
+### Motion & Activity Recognition (Optional)
+- Optional and used strictly on-device (Android `ACTIVITY_RECOGNITION` and iOS Motion & Fitness) to distinguish driving (`IN_VEHICLE`) from walking transitions so GPS can wake when you start driving, lock your parked-vehicle location when you walk away, and conserve battery while parked. MileVantage has no health or fitness features, and no step counts, workouts, biometric readings, or physical activity records are stored, logged, or transmitted off your device.
 
 ### Notifications
 - Used to display active foreground trip tracking controls (Pause, Log Stop, Stop) and optional trip/reminder alerts you configure.
@@ -42,9 +50,9 @@ MileVantage is designed to keep your financial and location records private and 
 When your device has internet connectivity, MileVantage makes limited requests solely to provide core utility features:
 
 1. **Supabase Cloud Sync & Auth (`*.supabase.co`, optional):** Used only if you sign in to authenticate your account, verify your trial or subscription status, and sync your mileage, expenses, and private receipt photos across your own devices.
-2. **Google Play Billing, Apple StoreKit & RevenueCat:** Used only if you subscribe to MileVantage Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your payment card number.
+2. **Google Play Billing, Apple StoreKit & RevenueCat:** Used only if you subscribe to MileVantage Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your payment card number. If you subscribe without creating a cloud account (Offline Pro), an anonymous RevenueCat subscription identifier is stored on MileVantage's server solely to verify your active Pro status and enforce fair-use Automatic Toll lookup quotas.
 3. **MileVantage Routing Service:** Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to MileVantage's self-hosted routing server (with public OpenStreetMap fallback) to snap logged trip legs to road distances, detect toll roads, and calculate road routes.
-4. **HERE Routing API (Pro Automatic Toll Estimation, optional):** Used only if you are on MileVantage Pro/Trial, keep Automatic Toll Cost Tracking enabled, and a business drive uses a toll road. Sends anonymous snapped road coordinates, departure time, and selected vehicle axle class (no name, account, or device identifier) to estimate the toll cost.
+4. **Google Routes API & HERE Routing API (Pro Automatic Toll Estimation, optional):** Used only if you are on MileVantage Pro/Trial (Online or Offline Pro), keep Automatic Toll Cost Tracking enabled, and a business drive uses a toll road. Sends anonymous snapped road coordinates, departure time, and selected toll pass / vehicle axle class (no name, email, or personal identifiers) to estimate the toll cost.
 5. **Google Maps SDK for Android & Apple MapKit:** Renders interactive trip route maps and mileage log mini-map previews on Android (via Google Maps SDK) and iOS (via Apple MapKit).
 6. **IRS Public Guidance (`irs.gov`):** Periodically fetches publicly published standard mileage rates and business expense deduction thresholds. No user data is sent in these requests.
 7. **Device Geocoder:** Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
@@ -62,7 +70,7 @@ When your device has internet connectivity, MileVantage makes limited requests s
 ## 5. Data & Account Deletion
 
 - **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
-- **Cloud account & synced data:** Permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time in-app via **Settings → MileVantage Account → Delete Cloud Account**, or request off-device deletion by emailing **support@milevantage.com** from your account email address. To prevent repeated free-trial abuse, we retain only an irreversible salted SHA-256 hash of the canonicalized email address (never the raw email address or any personal/trip data).
+- **Cloud account & synced data:** Permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time in-app via **Settings → Account & Cloud Sync → Delete Cloud Account**, or request off-device deletion by emailing **support@milevantage.com** from your account email address. To prevent repeated free-trial abuse, we retain only an irreversible salted SHA-256 hash of the canonicalized email address (never the raw email address or any personal/trip data).
 
 ---
 

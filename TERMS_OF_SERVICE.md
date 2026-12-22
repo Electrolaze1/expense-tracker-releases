@@ -1,6 +1,6 @@
 # Terms of Service — MileVantage
 
-**Effective Date:** December 4, 2026
+**Effective Date:** December 21, 2026
 **App Name:** MileVantage
 **Developer:** Electrolaze
 **Contact:** support@milevantage.com
@@ -21,9 +21,10 @@ GPS tracking, stop detection, road routing, address geocoding, and offline OCR/r
 
 ## 4. Accounts, Subscriptions & Cancellation
 
-- **Optional Cloud Accounts & Free Trial:** Creating a MileVantage cloud account is optional. New cloud accounts receive a 7-day free trial of MileVantage Pro cloud sync.
+- **Individual Single-Driver License:** Each MileVantage account and MileVantage Pro subscription is licensed strictly for **one individual driver** across that individual's own personal devices (such as a personal iPhone and/or Android phone). Accounts and subscriptions may not be shared across multiple drivers, employees, contractors, or fleet personnel. Electrolaze reserves the right to enforce fair-use API limits (including automated routing and toll lookups) or suspend accounts exhibiting multi-driver or commercial fleet sharing.
+- **Optional Cloud Accounts & Free Trial:** Creating a MileVantage cloud account is optional. New cloud accounts receive a 7-day free trial unlocking all MileVantage Pro features, including cloud sync. You can also subscribe to MileVantage Pro directly through Google Play or the Apple App Store without creating a cloud account (Offline Pro, stored locally on your device).
 - **Subscriptions & Billing:** Optional MileVantage Pro monthly ($5.99/mo) and yearly ($59.99/yr) auto-renewing subscriptions are billed and managed exclusively through Google Play or the Apple App Store. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period in your Google Play or Apple App Store subscription settings.
-- **Account Deletion:** Permanently delete your cloud account and synced data anytime in-app via **Settings → MileVantage Account → Delete Cloud Account**, or by emailing **support@milevantage.com** from your account email address.
+- **Account Deletion:** Permanently delete your cloud account and synced data anytime in-app via **Settings → Account & Cloud Sync → Delete Cloud Account**, or by emailing **support@milevantage.com** from your account email address.
 
 ## 5. Disclaimer of Warranties & Limitation of Liability
 

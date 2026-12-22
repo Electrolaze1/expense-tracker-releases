@@ -1,0 +1,99 @@
+{
+  "taxYear": 2026,
+  "sourceLabel": "MileVantage Live 2026 IRS Rev. Proc. 2025-32 & State Schedules",
+  "socialSecurityWageBase": 184500.0,
+  "standardDeductions": {
+    "SINGLE": 16100.0,
+    "MARRIED_JOINT": 32200.0,
+    "MARRIED_SEPARATE": 16100.0,
+    "HEAD_OF_HOUSEHOLD": 24150.0
+  },
+  "federalBrackets": {
+    "SINGLE": [
+      { "upperBound": 12400.0, "rate": 0.10 },
+      { "upperBound": 50400.0, "rate": 0.12 },
+      { "upperBound": 105700.0, "rate": 0.22 },
+      { "upperBound": 201775.0, "rate": 0.24 },
+      { "upperBound": 256225.0, "rate": 0.32 },
+      { "upperBound": 640600.0, "rate": 0.35 },
+      { "upperBound": null, "rate": 0.37 }
+    ],
+    "MARRIED_JOINT": [
+      { "upperBound": 24800.0, "rate": 0.10 },
+      { "upperBound": 100800.0, "rate": 0.12 },
+      { "upperBound": 211400.0, "rate": 0.22 },
+      { "upperBound": 403550.0, "rate": 0.24 },
+      { "upperBound": 512450.0, "rate": 0.32 },
+      { "upperBound": 768700.0, "rate": 0.35 },
+      { "upperBound": null, "rate": 0.37 }
+    ],
+    "MARRIED_SEPARATE": [
+      { "upperBound": 12400.0, "rate": 0.10 },
+      { "upperBound": 50400.0, "rate": 0.12 },
+      { "upperBound": 105700.0, "rate": 0.22 },
+      { "upperBound": 201775.0, "rate": 0.24 },
+      { "upperBound": 256225.0, "rate": 0.32 },
+      { "upperBound": 384350.0, "rate": 0.35 },
+      { "upperBound": null, "rate": 0.37 }
+    ],
+    "HEAD_OF_HOUSEHOLD": [
+      { "upperBound": 17700.0, "rate": 0.10 },
+      { "upperBound": 67450.0, "rate": 0.12 },
+      { "upperBound": 105700.0, "rate": 0.22 },
+      { "upperBound": 201750.0, "rate": 0.24 },
+      { "upperBound": 256200.0, "rate": 0.32 },
+      { "upperBound": 640600.0, "rate": 0.35 },
+      { "upperBound": null, "rate": 0.37 }
+    ]
+  },
+  "states": [
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "taxType": "FLAT",
+      "standardDeductionSingle": 12000.0,
+      "standardDeductionMarriedJoint": 24000.0,
+      "standardDeductionHeadOfHousehold": 12000.0,
+      "bracketsSingle": [{ "upperBound": null, "rate": 0.0509 }],
+      "marriedJointDoublesBrackets": false,
+      "summaryRateLabel": "Flat 5.09%",
+      "notes": "2026 flat 5.09% rate (phasing down toward 4.99%). Std. ded.: $12,000 single / $24,000 MFJ."
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "taxType": "FLAT",
+      "standardDeductionSingle": 3360.0,
+      "standardDeductionMarriedJoint": 6720.0,
+      "standardDeductionHeadOfHousehold": 3360.0,
+      "bracketsSingle": [{ "upperBound": null, "rate": 0.035 }],
+      "marriedJointDoublesBrackets": false,
+      "summaryRateLabel": "Flat 3.50%",
+      "notes": "2026 flat 3.50% state rate (reduced from 4.0%). Local occupational taxes may apply."
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "taxType": "FLAT",
+      "standardDeductionSingle": 12750.0,
+      "standardDeductionMarriedJoint": 25500.0,
+      "standardDeductionHeadOfHousehold": 19125.0,
+      "bracketsSingle": [{ "upperBound": null, "rate": 0.0399 }],
+      "marriedJointDoublesBrackets": false,
+      "summaryRateLabel": "Flat 3.99%",
+      "notes": "2026 flat 3.99% rate (reduced from 4.25%). Std. ded.: $12,750 single / $25,500 MFJ."
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "taxType": "FLAT",
+      "standardDeductionSingle": 0.0,
+      "standardDeductionMarriedJoint": 0.0,
+      "standardDeductionHeadOfHousehold": 0.0,
+      "bracketsSingle": [{ "upperBound": null, "rate": 0.0445 }],
+      "marriedJointDoublesBrackets": false,
+      "summaryRateLabel": "Flat 4.45%",
+      "notes": "2026 flat 4.45% rate (reduced from 4.50%; Utah uses a taxpayer tax credit rather than a standard deduction)."
+    }
+  ]
+}
