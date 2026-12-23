@@ -8,14 +8,15 @@
   <meta name="description" content="Free 2026 IRS mileage deduction and 1099 self-employment tax calculator. Supports 2026 H1 ($0.725/mi) and H2 ($0.760/mi) rates, all 50 US states, QBI, quarterly Form 1040-ES payments, and Standard vs. Actual vehicle costs." />
   <meta property="og:title" content="2026 IRS Mileage Deduction &amp; 1099 Tax Savings Calculator" />
   <meta property="og:description" content="Calculate your 2026 IRS mileage write-off ($0.725 H1 / $0.760 H2), 50-state tax savings, quarterly 1040-ES payments, and Standard vs. Actual vehicle costs — 100% free and private." />
-  <meta property="og:image" content="https://milevantage.com/og-card.png" />
+  <meta property="og:image" content="https://milevantage.com/og-card.png?v=2" />
   <meta property="og:url" content="https://milevantage.com/calculator/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="2026 IRS Mileage &amp; 1099 Tax Savings Calculator — MileVantage" />
   <meta name="twitter:description" content="Free 2026 IRS mileage write-off ($0.725 H1 / $0.760 H2), 50-state tax brackets, quarterly Form 1040-ES payments, and Standard vs. Actual vehicle comparison." />
-  <meta name="twitter:image" content="https://milevantage.com/og-card.png" />
-  <link rel="icon" type="image/png" href="../icon.png" />
+  <meta name="twitter:image" content="https://milevantage.com/og-card.png?v=2" />
+  <link rel="icon" type="image/png" href="../icon.png?v=2" />
+  <link rel="apple-touch-icon" href="../icon.png?v=2" />
   <link rel="stylesheet" href="../styles.css" />
 
   <script type="application/ld+json">
@@ -70,7 +71,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="../">
-        <img src="../icon.png" alt="MileVantage App Icon" />
+        <img src="../icon.png?v=2" alt="MileVantage App Icon" />
         <span>MileVantage</span>
       </a>
       <nav class="site-nav" aria-label="Primary Navigation">
@@ -267,7 +268,7 @@
         </details>
         <details class="faq-item">
           <summary>Can I deduct tolls and parking on top of the standard mileage rate?</summary>
-          <p>Yes. Business-related parking fees and highway tolls are separately deductible in addition to the IRS standard mileage rate. MileVantage even detects toll roads along your route and prompts you to log them in one tap.</p>
+          <p>Yes. Business-related parking fees and highway tolls are separately deductible in addition to the IRS standard mileage rate. On the Free plan, MileVantage sends toll road alerts so you can log them in one tap; with Pro Automatic Toll Cost Tracking, tolls are estimated and logged automatically (with silent auto-save or optional tap-to-confirm review).</p>
         </details>
       </div>
     </section>
@@ -317,8 +318,8 @@
         ["AK", "Alaska", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
         ["AZ", "Arizona", "Flat 2.50%", 16100, 32200, 24150, false, [[Infinity,0.025]], "Flat 2.50% rate; conforms to federal standard deduction."],
         ["AR", "Arkansas", "2.0% – 3.9% Progressive", 2410, 4820, 2410, false, [[4600,0.02],[Infinity,0.039]], "2026 top rate of 3.9% applies above $4,600 taxable income."],
-        ["CA", "California", "1.0% – 13.3% Progressive", 5706, 11412, 11412, true, [[10756,0.01],[25499,0.02],[40245,0.04],[55866,0.06],[70606,0.08],[360659,0.093],[432787,0.103],[721314,0.113],[1000000,0.123],[Infinity,0.133]], "CA quarterly payments follow a 30%/40%/0%/30% schedule."],
-        ["CO", "Colorado", "Flat 4.40%", 16100, 32200, 24150, false, [[Infinity,0.044]], "Flat 4.40% rate on federal taxable income."],
+        ["CA", "California", "1.0% – 13.3% Progressive", 5706, 11412, 11412, false, [[10756,0.01],[25499,0.02],[40245,0.04],[55866,0.06],[70606,0.08],[360659,0.093],[432787,0.103],[721314,0.113],[1000000,0.123],[Infinity,0.133]], "Includes 1% Mental Health Services Tax over $1M (not doubled for MFJ). CA quarterly payments follow a 30%/40%/0%/30% schedule."],
+        ["CO", "Colorado", "Flat 4.40%", 0, 0, 0, false, [[Infinity,0.044]], "Flat 4.40% rate on federal taxable income (after federal standard deduction & QBI)."],
         ["CT", "Connecticut", "2.0% – 6.99% Progressive", 15000, 24000, 19000, true, [[10000,0.02],[50000,0.045],[100000,0.055],[200000,0.06],[250000,0.065],[500000,0.069],[Infinity,0.0699]], "Progressive 2%–6.99% schedule."],
         ["DE", "Delaware", "2.2% – 6.6% Progressive", 3250, 6500, 3250, false, [[2000,0],[5000,0.022],[10000,0.039],[20000,0.048],[25000,0.052],[60000,0.0555],[Infinity,0.066]], "First $2,000 taxed at 0%; top rate 6.6% over $60,000."],
         ["DC", "District of Columbia", "4.0% – 10.75% Progressive", 16100, 32200, 24150, false, [[10000,0.04],[40000,0.06],[60000,0.065],[250000,0.085],[500000,0.0925],[1000000,0.0975],[Infinity,0.1075]], "Conforms to federal standard deduction."],
@@ -345,13 +346,13 @@
         ["NH", "New Hampshire", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state tax on wages, self-employment income, or interest/dividends (0%)."],
         ["NJ", "New Jersey", "1.4% – 10.75% Progressive", 1000, 2000, 1000, false, [[20000,0.014],[35000,0.0175],[40000,0.035],[75000,0.05525],[500000,0.0637],[1000000,0.0897],[Infinity,0.1075]], "Uses $1,000 personal exemption per filer."],
         ["NM", "New Mexico", "1.5% – 5.9% Progressive", 16100, 32200, 24150, true, [[5500,0.015],[16500,0.032],[33500,0.043],[66500,0.047],[210000,0.049],[Infinity,0.059]], "NM Gross Receipts Tax (GRT) may separately apply to 1099 services."],
-        ["NY", "New York", "4.0% – 10.9% Progressive", 8000, 16050, 11200, true, [[8500,0.04],[11700,0.045],[13900,0.0525],[80650,0.055],[215400,0.06],[1077550,0.0685],[5000000,0.0965],[25000000,0.103],[Infinity,0.109]], "State tax only; NYC & Yonkers add local income tax."],
+        ["NY", "New York", "4.0% – 10.9% Progressive", 8000, 16050, 11200, false, [[8500,0.04],[11700,0.045],[13900,0.0525],[80650,0.055],[215400,0.06],[1077550,0.0685],[5000000,0.0965],[25000000,0.103],[Infinity,0.109]], "State tax only; NYC & Yonkers add local income tax."],
         ["NC", "North Carolina", "Flat 3.99%", 12750, 25500, 19125, false, [[Infinity,0.0399]], "2026 flat 3.99% rate."],
-        ["ND", "North Dakota", "0% – 2.5% Progressive", 16100, 32200, 24150, true, [[48475,0],[244825,0.0195],[Infinity,0.025]], "0% on first $48,475 single taxable income."],
+        ["ND", "North Dakota", "0% – 2.5% Progressive", 0, 0, 0, false, [[48475,0],[244825,0.0195],[Infinity,0.025]], "Starts from federal taxable income: 0% on first $48,475 single ($80,975 MFJ); 1.95%–2.5% above."],
         ["OH", "Ohio", "Flat 2.75% (> $26,050)", 0, 0, 0, false, [[26050,0],[Infinity,0.0275]], "0% up to $26,050; flat 2.75% above (Ohio Business Income Deduction may reduce further)."],
         ["OK", "Oklahoma", "0.25% – 4.5% Progressive", 6350, 12700, 9350, true, [[1000,0.0025],[2500,0.0075],[Infinity,0.045]], "2026 top rate 4.5%."],
         ["OR", "Oregon", "4.75% – 9.9% Progressive", 2800, 5600, 4510, true, [[4400,0.0475],[11050,0.0675],[125000,0.0875],[Infinity,0.099]], "Oregon also allows a partial federal tax subtraction."],
-        ["PA", "Pennsylvania", "Flat 3.07%", 0, 0, 0, false, [[Infinity,0.0307]], "Flat 3.07% on net business profit; local EIT (~1%–3.75%) may apply."],
+        ["PA", "Pennsylvania", "Flat 3.07%", 0, 0, 0, false, [[Infinity,0.0307]], "Flat 3.07% on Schedule C net business profit (no 1/2 SE tax or state standard deduction). Local EIT (~1%–3.75%) may apply."],
         ["RI", "Rhode Island", "3.75% – 5.99% Progressive", 11150, 22300, 16725, false, [[79900,0.0375],[181650,0.0475],[Infinity,0.0599]], "Three-bracket schedule (3.75% / 4.75% / 5.99%)."],
         ["SC", "South Carolina", "3.0% – 6.0% Progressive", 16100, 32200, 24150, false, [[3560,0],[18230,0.03],[Infinity,0.06]], "2026 top rate cut to 6.0%."],
         ["SD", "South Dakota", "0% (No State Income Tax)", 0, 0, 0, false, [], "No state individual income tax (0%)."],
@@ -366,6 +367,22 @@
       ];
 
       STATES.sort(function (a, b) { return a[1].localeCompare(b[1]); });
+
+      // State-specific tax base & explicit MFJ bracket overrides mirroring UsStateTaxCatalog.kt
+      var STATE_SPECIAL = {
+        CO: { usesFederalTaxableIncome: true },
+        ND: {
+          usesFederalTaxableIncome: true,
+          bracketsMFJ: [[80975, 0], [367125, 0.0195], [Infinity, 0.025]]
+        },
+        PA: { usesNetBusinessProfit: true },
+        CA: {
+          bracketsMFJ: [[21512, 0.01], [50998, 0.02], [80490, 0.04], [111732, 0.06], [141212, 0.08], [721318, 0.093], [865574, 0.103], [1000000, 0.113], [1442628, 0.123], [Infinity, 0.133]]
+        },
+        NY: {
+          bracketsMFJ: [[17150, 0.04], [23600, 0.045], [27900, 0.0525], [161550, 0.055], [323200, 0.06], [2155350, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]]
+        }
+      };
 
       var stateSelect = document.getElementById("state-select");
       STATES.forEach(function (st) {
@@ -425,9 +442,14 @@
         var fedTax = calcProgressive(fedTaxable, FED_BRACKETS[status] || FED_BRACKETS.SINGLE, 1);
 
         var stStd = status === "MARRIED_JOINT" ? stateRule[4] : (status === "HEAD_OF_HOUSEHOLD" ? stateRule[5] : stateRule[3]);
-        var stTaxable = Math.max(0, agi - stStd);
-        var stScale = (status === "MARRIED_JOINT" && stateRule[6]) ? 2 : 1;
-        var stTax = calcProgressive(stTaxable, stateRule[7], stScale);
+        var special = STATE_SPECIAL[stateRule[0]] || {};
+        var stTaxable = special.usesFederalTaxableIncome
+          ? Math.max(0, fedTaxable)
+          : (special.usesNetBusinessProfit ? Math.max(0, netProfit - stStd) : Math.max(0, agi - stStd));
+        var useMfjBrackets = status === "MARRIED_JOINT" && Array.isArray(special.bracketsMFJ) && special.bracketsMFJ.length > 0;
+        var stBrackets = useMfjBrackets ? special.bracketsMFJ : stateRule[7];
+        var stScale = (!useMfjBrackets && status === "MARRIED_JOINT" && stateRule[6]) ? 2 : 1;
+        var stTax = calcProgressive(stTaxable, stBrackets, stScale);
         var totalTax = seTax + fedTax + stTax;
 
         return {

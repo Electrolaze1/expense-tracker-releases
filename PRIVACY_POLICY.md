@@ -35,7 +35,7 @@ MileVantage is designed to keep your financial and location records private and 
 - Speech-to-text transcription is processed using your device's built-in speech recognizer; MileVantage never records, stores, or uploads audio recordings to any server.
 
 ### Bluetooth (Android Optional)
-- Optional and used only if you enable the **Car Bluetooth Auto-Trigger** feature to detect when your phone connects to or disconnects from a car stereo you select.
+- Optional and used only if you enable the **Car Bluetooth Auto-Trigger / Boost** feature to detect when your phone connects to or disconnects from a car stereo you select.
 
 ### Motion & Activity Recognition (Optional)
 - Optional and used strictly on-device (Android `ACTIVITY_RECOGNITION` and iOS Motion & Fitness) to distinguish driving (`IN_VEHICLE`) from walking transitions so GPS can wake when you start driving, lock your parked-vehicle location when you walk away, and conserve battery while parked. MileVantage has no health or fitness features, and no step counts, workouts, biometric readings, or physical activity records are stored, logged, or transmitted off your device.
