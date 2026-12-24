@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Email Confirmed · MileVantage</title>
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .confirm-wrap {
+        min-height: calc(100vh - 140px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px 64px;
+      }
+      .confirm-card {
+        width: 100%;
+        max-width: 480px;
+        background: var(--card);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-xl);
+        padding: 36px 28px 32px;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+      }
+      .confirm-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        margin: 0 auto 18px;
+        display: block;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+      }
+      .confirm-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--emerald-soft);
+        color: var(--mint);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .confirm-badge.error {
+        background: var(--amber-soft);
+        color: #fcd34d;
+      }
+      .confirm-card h1 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 10px;
+      }
+      .confirm-card p {
+        color: var(--muted);
+        font-size: 0.98rem;
+        margin-bottom: 24px;
+      }
+      .confirm-email {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .confirm-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 14px 22px;
+        border-radius: var(--radius-md);
+        background: var(--emerald);
+        color: #03281b;
+        font-size: 1rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: filter 0.15s ease;
+      }
+      .confirm-btn:hover {
+        filter: brightness(1.08);
+      }
+      .confirm-sublink {
+        display: inline-block;
+        margin-top: 16px;
+        font-size: 0.88rem;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .confirm-sublink:hover {
+        color: var(--mint);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="index.html">
+          <img src="icon.png" alt="MileVantage icon" />
+          <span>MileVantage</span>
+        </a>
+        <nav class="site-nav">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="confirm-wrap">
+      <section class="confirm-card" aria-live="polite">
+        <img class="confirm-icon" src="icon.png" alt="MileVantage" />
+        <div id="status-badge" class="confirm-badge">Verified</div>
+        <h1 id="status-title">Email Confirmed!</h1>
+        <p id="status-body">
+          Your MileVantage account is verified. Return to the app to sign in and get started.
+        </p>
+        <a id="open-app-btn" class="confirm-btn" href="milevantage://auth/confirmed">
+          Open MileVantage &amp; Sign In
+        </a>
+        <a class="confirm-sublink" href="index.html">Go to milevantage.com</a>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var rawHash = window.location.hash || "";
+        var hashParams = new URLSearchParams(rawHash.charAt(0) === "#" ? rawHash.slice(1) : rawHash);
+        // Immediately scrub any auth fragment tokens from the URL bar and browser history.
+        if (rawHash) {
+          try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (_err) {}
+        }
+
+        var searchParams = new URLSearchParams(window.location.search || "");
+        var errCode = hashParams.get("error") || searchParams.get("error") || "";
+        var errDesc = hashParams.get("error_description") || searchParams.get("error_description") || "";
+        var rawEmail = (searchParams.get("email") || "").trim().toLowerCase();
+        var validEmail =
+          rawEmail.length > 3 &&
+          rawEmail.length <= 254 &&
+          rawEmail.indexOf("@") > 0 &&
+          rawEmail.indexOf(" ") === -1
+            ? rawEmail
+            : "";
+
+        var badgeEl = document.getElementById("status-badge");
+        var titleEl = document.getElementById("status-title");
+        var bodyEl = document.getElementById("status-body");
+        var btnEl = document.getElementById("open-app-btn");
+
+        if (errCode || errDesc) {
+          badgeEl.textContent = "Link Expired";
+          badgeEl.classList.add("error");
+          titleEl.textContent = "Could Not Confirm Email";
+          bodyEl.textContent = errDesc
+            ? errDesc + " Open MileVantage to request a new confirmation email."
+            : "This confirmation link is invalid or has expired. Open MileVantage to request a new one.";
+          btnEl.setAttribute("href", "milevantage://auth/confirmed" + (validEmail ? "?email=" + encodeURIComponent(validEmail) : ""));
+          btnEl.textContent = "Return to MileVantage";
+          return;
+        }
+
+        var deepLink = "milevantage://auth/confirmed" + (validEmail ? "?email=" + encodeURIComponent(validEmail) : "");
+        btnEl.setAttribute("href", deepLink);
+
+        if (validEmail) {
+          bodyEl.textContent = "";
+          bodyEl.appendChild(document.createTextNode("Your email "));
+          var emailSpan = document.createElement("span");
+          emailSpan.className = "confirm-email";
+          emailSpan.textContent = validEmail;
+          bodyEl.appendChild(emailSpan);
+          bodyEl.appendChild(document.createTextNode(" is verified. Tap below to open MileVantage and sign in."));
+        }
+
+        window.setTimeout(function () {
+          try {
+            window.location.replace(deepLink);
+          } catch (_err) {}
+        }, 250);
+      })();
+    </script>
+  </body>
+</html>
