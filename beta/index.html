@@ -12,6 +12,8 @@
   <meta property="og:url" content="https://milevantage.com/beta/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Join the MileVantage Beta — iOS &amp; Android" />
+  <meta name="twitter:description" content="Install the MileVantage beta on iPhone (TestFlight) or Android (Google Play) for automatic IRS mileage and business expense tracking." />
   <meta name="twitter:image" content="https://milevantage.com/og-card.png?v=2" />
   <link rel="icon" type="image/png" href="../icon.png?v=2" />
   <link rel="apple-touch-icon" href="../icon.png?v=2" />
@@ -67,7 +69,7 @@
     h1 { font-size: clamp(1.8rem, 4.2vw, 2.4rem); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.02em; }
     .hero p { color: var(--muted); font-size: 1.02rem; max-width: 620px; }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 16px; margin-bottom: 28px;
     }
     .card {
@@ -94,6 +96,7 @@
       flex-wrap: wrap; gap: 12px; margin-top: 28px; font-size: 0.88rem; color: var(--muted);
     }
     footer a { color: #6ee7b7; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; border-radius: 4px; }
   </style>
 </head>
 <body>
@@ -103,7 +106,7 @@
         <img src="../icon.png?v=2" alt="MileVantage App Icon" />
         <span>MileVantage</span>
       </a>
-      <nav>
+      <nav aria-label="Primary">
         <a href="../">Home</a>
         <a href="../calculator/">2026 Calculator</a>
         <a href="../compare/">Compare</a>
@@ -111,6 +114,7 @@
         <a href="../privacy.html">Privacy</a>
       </nav>
     </header>
+    <main>
 
     <section class="hero">
       <div class="pill">Early Access Beta</div>
@@ -146,6 +150,7 @@
       <strong>Need access or have feedback?</strong> Send your Gmail address (for Android beta access) or any bug reports/suggestions to
       <a href="mailto:support@milevantage.com">support@milevantage.com</a>.
     </div>
+    </main>
 
     <footer>
       <span>© 2026 Electrolaze · <a href="mailto:support@milevantage.com">support@milevantage.com</a></span>

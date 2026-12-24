@@ -1,6 +1,6 @@
 # Privacy Policy — MileVantage
 
-**Effective Date:** December 21, 2026
+**Effective Date:** December 24, 2026
 **Developer:** Electrolaze
 **Android Package:** `com.electrolaze.expensetracker`
 **iOS Bundle ID:** `com.electrolaze.mileledger`
@@ -49,14 +49,15 @@ MileVantage is designed to keep your financial and location records private and 
 
 When your device has internet connectivity, MileVantage makes limited requests solely to provide core utility features:
 
-1. **Supabase Cloud Sync & Auth (`*.supabase.co`, optional):** Used only if you sign in to authenticate your account, verify your trial or subscription status, and sync your mileage, expenses, and private receipt photos across your own devices.
-2. **Google Play Billing, Apple StoreKit & RevenueCat:** Used only if you subscribe to MileVantage Pro or restore a prior subscription. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your payment card number. If you subscribe without creating a cloud account (Offline Pro), an anonymous RevenueCat subscription identifier is stored on MileVantage's server solely to verify your active Pro status and enforce fair-use Automatic Toll lookup quotas.
+1. **Supabase Cloud Sync, Auth & Backend Gateway (`*.supabase.co`):** When you sign in, Supabase authenticates your account, verifies your trial or subscription status, and syncs your mileage, expenses, and private receipt photos across your own devices. Even when signed out, MileVantage uses Supabase Edge Functions as its backend gateway for: (a) anonymous road-snapping and toll routing (`route-match`), (b) verifying anonymous Offline Pro subscriptions and fair-use Automatic Toll lookup quotas, and (c) optional, opt-out product-reliability telemetry (`app_telemetry_events`) tagged only with a random, non-identifying per-install hash (`install_hash`, reset on uninstall) and automatically pruned after 90 days (disable anytime via **Settings → Share Anonymous Crash & Diagnostics**).
+2. **Google Play Billing, Apple StoreKit & RevenueCat:** Connects when the app launches to load localized MileVantage Pro plan pricing and verify subscription entitlements, and handles purchases or restores. Payment details are processed exclusively by Google Play or Apple; MileVantage never sees your payment card number. When signed in to Cloud Sync, your account identifier is linked with RevenueCat to synchronize Pro status across devices. If you subscribe without creating a cloud account (Offline Pro), an anonymous RevenueCat subscription identifier is stored on MileVantage's server solely to verify your active Pro status and enforce fair-use Automatic Toll lookup quotas.
 3. **MileVantage Routing Service:** Sends anonymous GPS waypoint coordinates (no name, account, or device identifier) to MileVantage's self-hosted routing server (with public OpenStreetMap fallback) to snap logged trip legs to road distances, detect toll roads, and calculate road routes.
 4. **Google Routes API & HERE Routing API (Pro Automatic Toll Estimation, optional):** Used only if you are on MileVantage Pro/Trial (Online or Offline Pro), keep Automatic Toll Cost Tracking enabled, and a business drive uses a toll road. Sends anonymous snapped road coordinates, departure time, and selected toll pass / vehicle axle class (no name, email, or personal identifiers) to estimate the toll cost.
-5. **Google Maps SDK for Android & Apple MapKit:** Renders interactive trip route maps and mileage log mini-map previews on Android (via Google Maps SDK) and iOS (via Apple MapKit).
-6. **IRS Public Guidance (`irs.gov`):** Periodically fetches publicly published standard mileage rates and business expense deduction thresholds. No user data is sent in these requests.
-7. **Device Geocoder:** Uses your device's built-in geocoding service to convert GPS coordinates or addresses you type into street addresses for your mileage log.
+5. **Google Maps SDK for Android, OpenStreetMap Tiles & Apple MapKit:** Renders interactive trip route maps and mileage log mini-map previews on Android (via Google Maps SDK and OpenStreetMap standard map tiles at `tile.openstreetmap.org`) and iOS (via Apple MapKit).
+6. **IRS Public Guidance (`irs.gov`), Live Tax Feed (`milevantage.com/tax-rates.json`) & App Update Checks:** Periodically fetches publicly published standard mileage rates, federal/state tax brackets, and business expense deduction thresholds, and on iOS checks Apple's iTunes Lookup API (`itunes.apple.com/lookup`) for new app versions. No user data is sent in these requests.
+7. **Device Geocoder & Address Autocomplete:** Uses your device's built-in geocoding service to convert GPS coordinates into street addresses for your mileage log. When typing addresses in Android autocomplete search, your typed query and coarse area coordinates (~1 km precision, no account or device identifier) are sent to Komoot Photon (`photon.komoot.io`).
 8. **Sentry Crash Diagnostics (`*.ingest.sentry.io`, opt-out in Settings):** Receives strictly scrubbed, non-personal crash stack traces and app/OS version metadata with all GPS coordinates, street addresses, emails, amounts, and tokens removed before leaving your device.
+9. **Optional Cancellation Feedback:** If you choose to submit a note when canceling Pro, that message (along with your plan, store, platform, and app version) is stored in Supabase with your account and emailed directly to the MileVantage team (`support@milevantage.com`) to improve the app. Cancellation feedback text is not forwarded to third-party chat webhooks.
 
 ---
 
@@ -70,7 +71,8 @@ When your device has internet connectivity, MileVantage makes limited requests s
 ## 5. Data & Account Deletion
 
 - **Local data:** You can delete individual trips, stops, expenses, receipt photos, vehicles, or job profiles at any time inside the app, or uninstall the app to permanently delete all locally stored data.
-- **Cloud account & synced data:** Permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time in-app via **Settings → Account & Cloud Sync → Delete Cloud Account**, or request off-device deletion by emailing **support@milevantage.com** from your account email address. To prevent repeated free-trial abuse, we retain only an irreversible salted SHA-256 hash of the canonicalized email address (never the raw email address or any personal/trip data).
+- **Cloud account & synced data:** Permanently delete your cloud account, authentication profile, synced database records, and stored receipt photos at any time in-app via **Settings → Account & Cloud Sync → Delete Cloud Account**, or request off-device deletion by emailing **support@milevantage.com** from your account email address. In-app deletion also clears local app data on that signed-in device (export a local backup ZIP first if you want to keep a copy). Active Google Play or Apple App Store subscriptions are **not** canceled automatically when you delete your account and must be canceled separately in your store's Subscriptions settings. To prevent repeated free-trial abuse, we retain only an irreversible salted SHA-256 hash of the canonicalized email address (never the raw email address or any personal/trip data).
+- **Retention:** Cloud-synced trips, expenses, vehicles, and receipts are retained until you delete them or delete your cloud account. Anonymized product-reliability telemetry (`app_telemetry_events`), payment webhook idempotency logs, and expired offline toll quota records are automatically pruned after **90 days**.
 
 ---
 

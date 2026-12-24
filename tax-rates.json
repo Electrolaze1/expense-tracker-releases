@@ -51,13 +51,13 @@
       "code": "GA",
       "name": "Georgia",
       "taxType": "FLAT",
-      "standardDeductionSingle": 12000.0,
-      "standardDeductionMarriedJoint": 24000.0,
-      "standardDeductionHeadOfHousehold": 12000.0,
-      "bracketsSingle": [{ "upperBound": null, "rate": 0.0509 }],
+      "standardDeductionSingle": 15000.0,
+      "standardDeductionMarriedJoint": 30000.0,
+      "standardDeductionHeadOfHousehold": 15000.0,
+      "bracketsSingle": [{ "upperBound": null, "rate": 0.0499 }],
       "marriedJointDoublesBrackets": false,
-      "summaryRateLabel": "Flat 5.09%",
-      "notes": "2026 flat 5.09% rate (phasing down toward 4.99%). Std. ded.: $12,000 single / $24,000 MFJ."
+      "summaryRateLabel": "Flat 4.99%",
+      "notes": "2026 flat 4.99% rate. Std. ded.: $15,000 single / $30,000 MFJ."
     },
     {
       "code": "KY",

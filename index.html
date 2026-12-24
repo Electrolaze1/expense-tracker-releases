@@ -136,12 +136,12 @@
       </div>
 
       <!-- Interactive Live Phone UI Preview -->
-      <div class="phone-stage" aria-label="Interactive MileVantage App Preview">
+      <div class="phone-stage" role="region" aria-label="Interactive MileVantage App Preview">
         <div class="phone-frame">
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="phone-screen">
             <!-- Pane 1: Track Dashboard -->
-            <div class="phone-pane active" data-pane="track">
+            <div class="phone-pane active" id="pane-track" role="tabpanel" aria-labelledby="tab-track" data-pane="track">
               <div class="phone-topbar">
                 <strong>MileVantage</strong>
                 <span class="phone-pill">● Auto-Track Active</span>
@@ -181,7 +181,7 @@
             </div>
 
             <!-- Pane 2: Voice & OCR Expenses -->
-            <div class="phone-pane" data-pane="voice">
+            <div class="phone-pane" id="pane-voice" role="tabpanel" aria-labelledby="tab-voice" data-pane="voice">
               <div class="phone-topbar">
                 <strong>1-Tap Voice &amp; OCR</strong>
                 <span class="phone-pill">100% On-Device</span>
@@ -225,7 +225,7 @@
             </div>
 
             <!-- Pane 3: Tax Estimator & Exports -->
-            <div class="phone-pane" data-pane="tax">
+            <div class="phone-pane" id="pane-tax" role="tabpanel" aria-labelledby="tab-tax" data-pane="tax">
               <div class="phone-topbar">
                 <strong>2026 Tax Estimator</strong>
                 <span class="phone-pill">50 States + IRS</span>
@@ -267,9 +267,9 @@
         </div>
 
         <div class="phone-tabs" role="tablist" aria-label="Preview screens">
-          <button class="phone-tab-btn active" role="tab" aria-selected="true" data-tab="track">Track</button>
-          <button class="phone-tab-btn" role="tab" aria-selected="false" data-tab="voice">Voice &amp; OCR</button>
-          <button class="phone-tab-btn" role="tab" aria-selected="false" data-tab="tax">Tax Estimator</button>
+          <button type="button" id="tab-track" class="phone-tab-btn active" role="tab" aria-selected="true" aria-controls="pane-track" tabindex="0" data-tab="track">Track</button>
+          <button type="button" id="tab-voice" class="phone-tab-btn" role="tab" aria-selected="false" aria-controls="pane-voice" tabindex="-1" data-tab="voice">Voice &amp; OCR</button>
+          <button type="button" id="tab-tax" class="phone-tab-btn" role="tab" aria-selected="false" aria-controls="pane-tax" tabindex="-1" data-tab="tax">Tax Estimator</button>
         </div>
       </div>
     </section>
@@ -394,7 +394,7 @@
               <h3>MileVantage Pro</h3>
               <span class="phone-pill">7-Day Free Trial</span>
             </div>
-            <div class="price-amount" id="pro-price">$59.99 <span class="price-period" id="pro-period">/ year</span></div>
+            <div class="price-amount" id="pro-price"><span id="pro-amount">$59.99</span> <span class="price-period" id="pro-period">/ year</span></div>
             <div class="price-note" id="pro-note">$5.00/mo billed annually · Save 17% vs. monthly</div>
             <ul class="check-list">
               <li><strong>Unlimited</strong> multi-stop workdays, expenses &amp; receipt photos</li>
@@ -464,26 +464,42 @@
   <script>
     (function () {
       // Interactive Phone UI Preview tabs
-      var tabBtns = document.querySelectorAll(".phone-tab-btn");
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".phone-tab-btn"));
       var panes = document.querySelectorAll(".phone-pane");
-      tabBtns.forEach(function (btn) {
+      function activateTab(btn, moveFocus) {
+        var target = btn.getAttribute("data-tab");
+        tabBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+          b.setAttribute("tabindex", active ? "0" : "-1");
+        });
+        panes.forEach(function (p) {
+          p.classList.toggle("active", p.getAttribute("data-pane") === target);
+        });
+        if (moveFocus) btn.focus();
+      }
+      tabBtns.forEach(function (btn, idx) {
         btn.addEventListener("click", function () {
-          var target = btn.getAttribute("data-tab");
-          tabBtns.forEach(function (b) {
-            var active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          panes.forEach(function (p) {
-            p.classList.toggle("active", p.getAttribute("data-pane") === target);
-          });
+          activateTab(btn, false);
+        });
+        btn.addEventListener("keydown", function (e) {
+          var nextIdx = idx;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabBtns.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = tabBtns.length - 1;
+          else return;
+          e.preventDefault();
+          activateTab(tabBtns[nextIdx], true);
         });
       });
 
       // Pricing billing toggle
       var btnYearly = document.getElementById("bill-yearly");
       var btnMonthly = document.getElementById("bill-monthly");
-      var proPrice = document.getElementById("pro-price");
+      var proAmount = document.getElementById("pro-amount");
+      var proPeriod = document.getElementById("pro-period");
       var proNote = document.getElementById("pro-note");
 
       function setBilling(yearly) {
@@ -492,10 +508,12 @@
         btnYearly.setAttribute("aria-pressed", yearly ? "true" : "false");
         btnMonthly.setAttribute("aria-pressed", !yearly ? "true" : "false");
         if (yearly) {
-          proPrice.innerHTML = '$59.99 <span class="price-period">/ year</span>';
+          if (proAmount) proAmount.textContent = "$59.99";
+          if (proPeriod) proPeriod.textContent = "/ year";
           proNote.textContent = "$5.00/mo billed annually · Save 17% vs. monthly";
         } else {
-          proPrice.innerHTML = '$5.99 <span class="price-period">/ month</span>';
+          if (proAmount) proAmount.textContent = "$5.99";
+          if (proPeriod) proPeriod.textContent = "/ month";
           proNote.textContent = "Billed monthly · Switch to Yearly ($59.99/yr) anytime to save 17%";
         }
       }
